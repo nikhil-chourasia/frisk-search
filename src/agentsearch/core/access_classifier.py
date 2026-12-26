@@ -11,7 +11,10 @@ import re
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
+import warnings
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 from agentsearch.adapters.base import FetchedPage
 from agentsearch.schemas import PageStatus

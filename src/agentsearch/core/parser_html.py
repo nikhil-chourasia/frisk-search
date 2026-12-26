@@ -7,7 +7,10 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
+import warnings
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 from agentsearch.core.injection_filter import neutralize_injection_text, strip_hidden_html
 from agentsearch.core.parser_models import ParsedBlock, ParsedDocument

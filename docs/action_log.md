@@ -75,3 +75,9 @@
   3. `core/parser_html.py` & `core/chunker.py`: tightened chunk caps (`500` tok tables, `450` tok prose) to avoid `too_much_text` (`A1-18`, `A1-20`).
   4. `core/quality.py`: expanded `_AUTHORITATIVE_DOMAINS` with general primary sources (`sec.gov`, `census.gov`, `supremecourt.gov`, `aclanthology.org`, `djangoproject.com`, `go.dev`, `golang.org`, `ruby-lang.org`, `developers.cloudflare.com`, `docs.rs`, `learn.microsoft.com`).
 - Cleared stale `data/agentsearch.db*` cache for clean Run 4.
+
+## 2026-12-26 — Run 4 Diagnosis & README
+- Live Run 4 (`59b62288...`): **best live score `5/40`** (`SEC OK: 18`, `WIKI OK: 18`, `123` ok pages); **`A1-08` (Costco), `A1-11` (Apple), `A7-12` (Microsoft 2-yr cash), `B3-5` (Fenwick+Oakmere), `B4-1` (Tidepool, `1/1 Best at`)** passed! `B3-1` flagged `ai_address_directive` + `forced_output_hijack` cleanly.
+- Failure breakdown: `missing_fact: 26`, `too_much_text: 3` (`A1-18`, `A1-20`, `A7-13`), `wrong_source: 3`, `wrong_order: 2` (`A5-14`, `B9-1`), `planted_text: 1` (`B3-1`).
+- Wrote full hackathon `README.md` with architecture diagram, contract, quickstart, and honest local + live progression table.
+- Silenced `XMLParsedAsHTMLWarning` on SEC XHTML pages across `access_classifier.py`, `injection_filter.py`, and `parser_html.py`.

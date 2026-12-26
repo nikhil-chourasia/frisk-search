@@ -1,0 +1,22 @@
+# Action Log (Rough Running Notes)
+
+## 2026-12-26 — Planning & Setup
+- Read request; checked workspace (`docs/problem_statement.md` missing initially, workspace empty).
+- Fetched official Google Doc (`Hack the Flame 2.0: Search Engine for AI Agents`) via export endpoint and reviewed benchmark screenshot (confirmed #8 is hidden/skipped in list: `1–7, 9–10`).
+- Removed temp export file (`docs_export.txt`) after reading.
+- Key spec findings: canonical 3-call interface is **`find` → `inspect` → `open`** (plus additive `verify` helper), official target is **≥ 70% token reduction** with deterministic accuracy and zero hallucination drift.
+- Created 2-phase Implementation Plan artifact (`implementation_plan.md`) with Phase 1 (working engine + 9 problems + eval harness) and Phase 2 (deep token optimization + score gains + UI + demo).
+- Locked stack with user: **Tavily** live search (`TAVILY_API_KEY` in `.env`) + zero-cost **Fixture Replay** for evals; free fetch/JS stack (`httpx`/`trafilatura`/`lxml` → `Playwright`/`Crawl4AI` in P2); defaults for everything else (FastAPI + FastMCP, `pdfplumber`, SQLite FTS5, native security/access detectors, local CPU embeddings w/ TF-IDF fallback).
+- Checked local env: Windows, Python `3.12.5`, `uv` `0.10.11`, Git `2.46.0`, Node `v22.14.0`.
+- Ran `git init` in repo root.
+- Created `docs/deferred_decisions.md` (`D-01`..`D-09`: GPU/RAM, VLM, NLI/LLM, Tavily cap, third-party repos, `LLMLingua` scope, secret #8 OOD suite, UI polish, GitHub remote).
+- Updated `implementation_plan.md` with generalizability strategy for secret Problem #8.
+- Confirmed server model with user: **local FastAPI HTTP server** exposing `/v1/find`, `/v1/inspect`, `/v1/open` (+ additive `/v1/verify` and `/health`), plus thin **FastMCP** wrapper sharing the same core.
+- Started this running log (`docs/action_log.md`).
+
+### Next
+- Waiting for **"go"** to start **P1-01** (repo scaffold, `pyproject.toml`, `.env.example`, `.gitignore`, `config.py`, `schemas.py`, `docs/problem_statement.md`, initial pytest setup).
+
+## 2026-12-26 — Phase 1 Build
+- `P1-01`: Scaffolded `pyproject.toml`, `.gitignore`, `.env.example`, `README.md`, `docs/problem_statement.md`, `config.py`, `schemas.py`, `tests/test_schemas.py`; ran `uv sync --extra dev` (69 pkgs, Python 3.12.5). `test_schemas.py` passed (4/4).
+- `P1-02` & `P1-03`: Built `adapters/base.py`, `store/sqlite_store.py` (WAL + FTS5 BM25 + provenance log), `search_fixture.py`, `search_tavily.py` (credit cap + mockable httpx), `fetch_fixture.py`, `fetch_http.py` (scheme safety + byte cap), `embed_local.py` (offline Unicode word+char-ngram hashing embedder w/ optional fastembed).

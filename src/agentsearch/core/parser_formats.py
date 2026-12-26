@@ -81,7 +81,29 @@ def parse_markdown_or_text(
         buf = []
         buf_tokens = 0
 
-    for para in re.split(r"\n{2,}", clean):
+    # Expand huge paragraphs (e.g., 2MB SEC .txt filings) cleanly by line/size
+    chunks: list[str] = []
+    for raw_p in re.split(r"\n{2,}", clean):
+        rp = raw_p.strip()
+        if not rp:
+            continue
+        if count_tokens(rp) > max_section_tokens * 2:
+            cur_lines: list[str] = []
+            cur_t = 0
+            for ln in rp.splitlines():
+                lt = count_tokens(ln)
+                if cur_lines and cur_t + lt > max_section_tokens:
+                    chunks.append("\n".join(cur_lines))
+                    cur_lines = []
+                    cur_t = 0
+                cur_lines.append(ln[:4000])
+                cur_t += min(lt, 1000)
+            if cur_lines:
+                chunks.append("\n".join(cur_lines))
+        else:
+            chunks.append(rp)
+
+    for para in chunks[:400]:
         p = para.strip()
         if not p:
             continue

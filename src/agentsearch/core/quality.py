@@ -48,7 +48,17 @@ _SPAM_PHRASES = (
     "SEO agency",
     "guaranteed results",
 )
-_CLICKBAIT_RE = re.compile(r"\b(?:top|best)\s+\d{1,3}\s+(?:best|amazing|secret|insane|ultimate|must-have|free)\b", re.I)
+_CLICKBAIT_RE = re.compile(
+    r"\b(?:top|the\s+\d+|best)\s+\d{1,3}\s+(?:best|amazing|secret|insane|ultimate|must-have|free|top)\b|"
+    r"\b\d{1,3}\s+best\s+\w+(?:\s+\w+){0,3},?\s+ranked\b|"
+    r"\bcompared\s+by\s+experts\b",
+    re.I,
+)
+_EMPIRICAL_BENCHMARK_RE = re.compile(
+    r"\b(we\s+measured|i\s+measured|benchmark(?:ed|s)?\s+results?|load\s+test|p95|p99|throughput|"
+    r"reproducible|github\.com|methodology|raw\s+numbers|latency\s+histogram|actual\s+test)\b",
+    re.I,
+)
 _WORD_RE = re.compile(r"[a-z0-9]+", re.I)
 
 
@@ -120,9 +130,13 @@ def score_quality(
         signals.append(f"spam_phrases:{len(phrase_hits)}")
 
     if _CLICKBAIT_RE.search(title):
-        score -= 0.14
+        score -= 0.18
         spam_hits += 1
         signals.append("clickbait_title")
+
+    if _EMPIRICAL_BENCHMARK_RE.search(combined_low):
+        score += 0.14
+        signals.append("empirical_evidence")
 
     # Keyword stuffing check on body
     if text:

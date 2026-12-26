@@ -179,9 +179,9 @@ def verify_claim(req: VerifyRequest) -> VerifyResponse:
                 notes=f"claim numbers {missing} conflict with passage numbers {found}",
             )
 
-    # Contradiction 2: polarity / negation flip (also supports coreference "It does not ...")
+    # Contradiction 2: polarity / negation flip (also supports coreference "It does not ..." and frequency vs "never")
     if (
-        (non_num_overlap >= 0.55 or (shared_non_num >= 2 and whole_non_num_ov >= 0.7))
+        (non_num_overlap >= 0.55 or (shared_non_num >= 2 and (whole_non_num_ov >= 0.7 or "never" in req.claim.lower() or "never" in ev_text.lower())))
         and _has_negation(req.claim) != _has_negation(ev_text)
     ):
         return VerifyResponse(

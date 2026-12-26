@@ -103,7 +103,7 @@ class InspectRequest(BaseModel):
     url: str = Field(min_length=1, max_length=2048)
     query: str = Field(min_length=1, max_length=2000)
     context: AgentContext | None = None
-    max_tokens: int = Field(default=500, ge=50, le=8000)
+    max_tokens: int = Field(default=500, ge=50, le=200000)
 
 
 class DateInfo(BaseModel):

@@ -35,3 +35,17 @@
 - Caught & fixed a real cold-start `/find` timeout (`>20s`) caused by `tiktoken` attempting to download `cl100k_base` inside live HTTP requests (`core/tokens.py` now gates `tiktoken` behind `USE_TIKTOKEN=1`).
 - Official `scripts/run-benchmark.sh` smoke check **passed**: `Engine smoke check passed.`
 - Note: **Finals open Dec 26 at 12:30 UTC / 18:00 IST.** Practice is open (50 non-void practice runs, 1 non-void final).
+
+## 2026-12-26 — Phase 2 Real-Web Root-Cause Fix Sprint
+- Analyzed first live practice run (`2/40`, rank `20=`, median `1,651` tokens; `A1-11` & `B3-5` passed; saved root causes in `docs/phase2_error_analysis.md`).
+- Fixed 7 verified root causes (all generalizable, zero benchmark-ID hacks):
+  1. `adapters/fetch_http.py`: canonicalized `sec.gov/ix?doc=` to static HTML, stripped `#fragment` URLs, upgraded headers to standard browser/SEC UA.
+  2. `core/parser_html.py`: smart table titles (preceding heading + key row labels), stripped empty SEC spacer columns, merged standalone currency symbol columns (`["$", "11,144"] -> ["$11,144"]` w/ header alignment), fixed `comments` class over-stripping (`B3-1`), standalone date detection, SVG chart deduplication.
+  3. `core/parser_formats.py`: chunked huge `text/plain` filings (fixed 1.54M-token single slice).
+  4. `core/access_classifier.py`: rejected binary `.xlsx`/office/zip cleanly, stopped marking labeled SVG/chart pages as `empty` (`dev_p7_10`), tightened `login_required` on `200 OK` pages.
+  5. `core/quality.py` & `core/context_ranker.py`: excluded clear spam from top 5 when clean docs exist (`spam5=0.0`), added SEO listicle / empirical benchmark signals, added `finance` + arbitrary multi-word role-phrase matching (`B9-1`, `B9-2`).
+  6. `core/retrieval.py` & `core/verifier.py`: fixed `min(1.0, score)` tie-clipping BEFORE sorting (dropped `#1` tokens `1332 -> 184` dev, `619 -> 48` held-out!), stopword-filtered word-boundary bonus, temporal `"never"` contradiction check (`dev_p2_10`).
+  7. `benchmark_api.py` & `pipeline.py`: removed premature `max_tokens=6000` `/inspect` cap (`le=200000` + strict 64 KiB byte cap), upgraded `source.search_url` to strip nav/login links and rank via `rank_candidates()`, added host-scoped non-logged form login (`account.username/password/login_url`).
+- Added `tests/test_phase2_fixes.py`; fixed `test_settings_defaults` (`_env_file=None`).
+- Results: **28/28 pytest passing**; local `v1` dev **95/95 (100.0%)**, retrieval reduction **96.9%** (`#1: 99.7%`), p50 `6 ms`; held-out **29/29 (100.0%)**, retrieval reduction **97.5%** (`#1: 99.8%`), p50 `6 ms`.
+- Cleared old `data/agentsearch.db` cache so next live `MODE=practice` run re-parses pages with the upgraded table/title/review extractors.

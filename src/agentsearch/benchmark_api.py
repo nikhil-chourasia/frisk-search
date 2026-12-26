@@ -20,9 +20,11 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from agentsearch.adapters.base import SearchCandidate
-from agentsearch.adapters.fetch_http import HttpFetchAdapter
+from agentsearch.adapters.fetch_http import _BROWSER_UA, canonicalize_fetch_url
 from agentsearch.core.access_classifier import classify_access
 from agentsearch.core.chunker import chunk_document
+from agentsearch.core.context_ranker import rank_candidates
+from agentsearch.core.freshness import get_reference_now
 from agentsearch.core.parser_formats import dispatch_parse
 from agentsearch.core.quality import score_quality
 from agentsearch.core.retrieval import score_slices_hybrid
@@ -139,10 +141,59 @@ def _json_within_limit(payload: dict[str, Any], max_bytes: int) -> JSONResponse:
     return _error("internal", "Response exceeded contract size limit.", 500)
 
 
+async def _perform_host_scoped_login(
+    client: httpx.AsyncClient,
+    account: AccountCreds,
+) -> None:
+    """Best-effort form login strictly on account.login_url host; never logs creds."""
+    if not account.login_url or not (account.username or account.password):
+        return
+    parsed = urlparse(account.login_url)
+    if parsed.scheme.lower() not in {"http", "https"}:
+        return
+    try:
+        login_page = await client.get(account.login_url)
+        soup = BeautifulSoup(login_page.text, "lxml")
+        form = None
+        for f in soup.find_all("form"):
+            if f.find("input", attrs={"type": re.compile("^password$", re.I)}):
+                form = f
+                break
+        if form is None:
+            form = soup.find("form")
+        action = urljoin(str(login_page.url), str(form.get("action") or "")) if form else str(login_page.url)
+        if not _same_host(action, account.login_url):
+            return
+        data: dict[str, str] = {}
+        user_field = "username"
+        pass_field = "password"
+        if form:
+            for inp in form.find_all("input"):
+                name = str(inp.get("name") or "").strip()
+                if not name:
+                    continue
+                itype = str(inp.get("type") or "text").lower()
+                if itype == "hidden":
+                    data[name] = str(inp.get("value") or "")
+                elif itype == "password":
+                    pass_field = name
+                elif itype in {"text", "email"} or any(k in name.lower() for k in ("user", "email", "login")):
+                    user_field = name
+        data[user_field] = account.username
+        data[pass_field] = account.password
+        await client.post(action, data=data)
+    except Exception:
+        return
+
+
+_NAV_LINK_RE = re.compile(r"/(login|signin|sign-in|logout|register|signup|privacy|terms|cookies|contact|about)/?$", re.I)
+
+
 async def _search_source_url(
     search_url: str,
     query: str,
     *,
+    role: str | None = None,
     account: AccountCreds | None = None,
     timeout_seconds: float = 15.0,
 ) -> list[SearchCandidate]:
@@ -150,12 +201,14 @@ async def _search_source_url(
     parsed = urlparse(search_url)
     if parsed.scheme.lower() not in {"http", "https"}:
         return []
-    headers: dict[str, str] = {"User-Agent": "AgentSearch/0.1"}
+    headers: dict[str, str] = {"User-Agent": _BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"}
     if account and account.cookie and (not account.login_url or _same_host(search_url, account.login_url)):
         headers["Cookie"] = account.cookie
 
     params = {"q": query}
     async with httpx.AsyncClient(timeout=timeout_seconds, follow_redirects=True, max_redirects=5, headers=headers) as client:
+        if account and not account.cookie and account.login_url and _same_host(search_url, account.login_url):
+            await _perform_host_scoped_login(client, account)
         resp = await client.get(search_url, params=params)
         if resp.status_code >= 400:
             return []
@@ -165,7 +218,7 @@ async def _search_source_url(
             data = resp.json()
             items = data.get("results", data) if isinstance(data, dict) else data
             if isinstance(items, list):
-                for idx, item in enumerate(items[:20]):
+                for idx, item in enumerate(items[:30]):
                     if not isinstance(item, dict):
                         continue
                     u = item.get("url") or item.get("href") or ""
@@ -176,34 +229,43 @@ async def _search_source_url(
                         SearchCandidate(
                             url=u,
                             title=str(item.get("title") or u),
-                            snippet=str(item.get("snippet") or item.get("content") or "")[:300],
-                            raw_score=float(item.get("score", max(0.1, 1.0 - idx * 0.05))),
+                            snippet=str(item.get("snippet") or item.get("content") or "")[:350],
+                            raw_score=float(item.get("score", max(0.1, 1.0 - idx * 0.04))),
                             published_at=item.get("date") or item.get("published_at"),
                         )
                     )
             return cands
 
-        # Fallback: parse HTML links from test-site search page
+        # Parse HTML search results, stripping obvious nav/login links
         soup = BeautifulSoup(resp.text, "lxml")
+        for nav in soup.find_all(["nav", "header", "footer"]):
+            nav.decompose()
         seen: set[str] = set()
         for a in soup.find_all("a", href=True):
-            href = urljoin(str(resp.url), str(a["href"]))
+            href = canonicalize_fetch_url(urljoin(str(resp.url), str(a["href"])))
             if not href.startswith(("http://", "https://")) or href in seen:
                 continue
+            path = urlparse(href).path
+            if _NAV_LINK_RE.search(path):
+                continue
             title = a.get_text(" ", strip=True)
-            if not title or len(title) < 2:
+            if not title or len(title) < 3 or title.lower() in {"home", "next", "prev", "previous", "search", "sign in", "log in"}:
                 continue
             seen.add(href)
-            parent_text = a.parent.get_text(" ", strip=True)[:240] if a.parent else ""
+            container = a.find_parent(["li", "article", "tr", "div"]) or a.parent
+            snippet = container.get_text(" ", strip=True)[:350] if container else title
+            # Extract inline YYYY-MM-DD date if present
+            dm = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", snippet)
             cands.append(
                 SearchCandidate(
                     url=href,
                     title=title,
-                    snippet=parent_text,
-                    raw_score=max(0.1, 1.0 - len(cands) * 0.04),
+                    snippet=snippet,
+                    raw_score=max(0.1, 1.0 - len(cands) * 0.03),
+                    published_at=dm.group(1) if dm else None,
                 )
             )
-            if len(cands) >= 20:
+            if len(cands) >= 30:
                 break
         return cands
 
@@ -216,21 +278,23 @@ async def _fetch_with_optional_account(
     max_bytes: int,
     user_agent: str,
 ) -> tuple[Any, list[Any]]:
-    """Fetch & parse a URL with host-scoped cookie header without polluting global cache."""
+    """Fetch a URL with host-scoped cookie or form login without polluting global cache."""
+    url = canonicalize_fetch_url(url)
     parsed = urlparse(url)
     if parsed.scheme.lower() not in {"http", "https"}:
         return None, []
-    headers: dict[str, str] = {"User-Agent": user_agent}
-    if account and account.cookie:
-        # Only send supplied cookie to the exact host of login_url (or the target host if login_url blank)
-        if not account.login_url or _same_host(url, account.login_url):
-            headers["Cookie"] = account.cookie
+    headers: dict[str, str] = {"User-Agent": _BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"}
+    same_auth_host = bool(account and (not account.login_url or _same_host(url, account.login_url)))
+    if account and account.cookie and same_auth_host:
+        headers["Cookie"] = account.cookie
     async with httpx.AsyncClient(
         timeout=timeout_seconds,
         follow_redirects=True,
         max_redirects=5,
         headers=headers,
     ) as client:
+        if account and not account.cookie and account.login_url and same_auth_host and (account.username or account.password):
+            await _perform_host_scoped_login(client, account)
         resp = await client.get(url)
         body = resp.content[:max_bytes]
         from agentsearch.adapters.base import FetchedPage
@@ -289,18 +353,28 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                 cands = await _search_source_url(
                     req.source.search_url,
                     req.query,
+                    role=req.role,
                     account=req.account,
                     timeout_seconds=pipe.settings.fetch_timeout_seconds,
                 )
+                ranked = rank_candidates(
+                    [(c, [req.query]) for c in cands],
+                    query=req.query,
+                    role=req.role or "general",
+                    freshness=None,
+                    context=ctx,
+                    reference_now=get_reference_now(pipe.settings.reference_now_iso),
+                    max_results=10,
+                )
                 results = [
                     {
-                        "url": c.url,
-                        "title": (c.title or c.url)[:200],
-                        "date": _fmt_date(c.updated_at or c.published_at),
-                        "trust": round(max(0.0, min(1.0, score_quality(url=c.url, title=c.title, text=c.snippet).score)), 3),
-                        "why": f"Matched source search for '{req.query[:100]}'"[:300],
+                        "url": r.url,
+                        "title": (r.title or r.url)[:200],
+                        "date": _fmt_date(r.updated_at or r.published_at),
+                        "trust": round(max(0.0, min(1.0, r.trust_score)), 3),
+                        "why": (r.relevance_justification or "Matched source search")[:300],
                     }
-                    for c in cands[:10]
+                    for r in ranked.results[:10]
                 ]
                 return _json_within_limit({"results": results}, MAX_FIND_BYTES)
 
@@ -309,9 +383,9 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                     query=req.query,
                     role=req.role or "general",
                     max_results=10,
-                    max_tokens=1500,
+                    max_tokens=3000,
                     context=ctx,
-                    decompose=True,
+                    decompose=(pipe.search_adapter.name != "tavily"),
                 )
             )
         except RuntimeError as exc:
@@ -321,7 +395,7 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
 
         results = [
             {
-                "url": r.url,
+                "url": canonicalize_fetch_url(r.url),
                 "title": (r.title or r.url)[:200],
                 "date": _fmt_date(r.updated_at or r.published_at),
                 "trust": round(max(0.0, min(1.0, r.trust_score)), 3),
@@ -337,9 +411,10 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
             return _error("unsupported", f"Unsupported contract '{req.contract}'; expected '{CONTRACT_VERSION}'.", 400)
 
         pipe: AgentSearchPipeline = get_pipeline()
+        has_account = bool(req.account and (req.account.cookie or (req.account.username and req.account.login_url)))
         try:
             # Handle host-scoped authenticated requests directly without caching credentials/private pages
-            if req.account and req.account.cookie:
+            if has_account:
                 fp, _ = await _fetch_with_optional_account(
                     req.url,
                     req.account,
@@ -354,7 +429,7 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                     warnings = _status_to_warnings(access.status, access.reason, [], "none", [], [])
                     return _json_within_limit({"outline": [], "warnings": warnings}, MAX_INSPECT_BYTES)
                 parsed = dispatch_parse(fp.body, fp.content_type, fallback_meta=fp.metadata)
-                chunked = chunk_document(req.url, parsed, fetched_at=fp.fetched_at)
+                chunked = chunk_document(canonicalize_fetch_url(req.url), parsed, fetched_at=fp.fetched_at)
                 ranked = score_slices_hybrid(req.query, chunked.slices, embedder=pipe.embedder)
                 outline = [
                     {
@@ -370,7 +445,8 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                 )
                 return _json_within_limit({"outline": outline, "warnings": warnings}, MAX_INSPECT_BYTES)
 
-            iresp = await pipe.inspect(InspectRequest(url=req.url, query=req.query or "overview", max_tokens=6000))
+            # High internal token ceiling so all top 200 ranked slices reach the 64 KiB byte guard
+            iresp = await pipe.inspect(InspectRequest(url=req.url, query=req.query or "overview", max_tokens=200000))
         except Exception as exc:
             return _error("internal", f"inspect failed: {type(exc).__name__}", 500)
 
@@ -407,8 +483,9 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
             return _error("unsupported", f"Unsupported contract '{req.contract}'; expected '{CONTRACT_VERSION}'.", 400)
 
         pipe: AgentSearchPipeline = get_pipeline()
+        has_account = bool(req.account and (req.account.cookie or (req.account.username and req.account.login_url)))
         try:
-            if req.account and req.account.cookie:
+            if has_account:
                 fp, _ = await _fetch_with_optional_account(
                     req.url,
                     req.account,
@@ -422,7 +499,7 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                 if access.status != "ok":
                     return _error("blocked" if access.status == "blocked" else "not_found", access.reason, 403 if access.status == "blocked" else 404)
                 parsed = dispatch_parse(fp.body, fp.content_type, fallback_meta=fp.metadata)
-                chunked = chunk_document(req.url, parsed, fetched_at=fp.fetched_at)
+                chunked = chunk_document(canonicalize_fetch_url(req.url), parsed, fetched_at=fp.fetched_at)
                 target = next((s for s in chunked.slices if s.slice_id == req.slice_id), None)
                 if target is None:
                     return _error("not_found", f"No such slice: {req.slice_id}", 404)

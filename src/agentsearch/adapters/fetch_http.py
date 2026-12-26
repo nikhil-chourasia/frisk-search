@@ -10,6 +10,29 @@ import httpx
 from agentsearch.adapters.base import FetchAdapter, FetchedPage
 
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
+_BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+
+def canonicalize_fetch_url(url: str) -> str:
+    """Normalize fetch URLs: strip #fragment and resolve SEC iXBRL viewer to static HTML."""
+    parsed = urlparse(url)
+    # SEC EDGAR's /ix?doc=/Archives/... is a JS viewer wrapper around a public static HTML filing
+    host = (parsed.hostname or "").lower()
+    if host.endswith("sec.gov") and parsed.path.rstrip("/") == "/ix":
+        qs = dict(part.split("=", 1) for part in parsed.query.split("&") if "=" in part)
+        doc_path = qs.get("doc", "")
+        if doc_path:
+            from urllib.parse import unquote
+
+            decoded = unquote(doc_path)
+            if decoded.startswith("/"):
+                return f"https://www.sec.gov{decoded}"
+    if parsed.fragment:
+        return parsed._replace(fragment="").geturl()
+    return url
 
 
 class HttpFetchAdapter(FetchAdapter):
@@ -32,6 +55,7 @@ class HttpFetchAdapter(FetchAdapter):
 
     async def fetch(self, url: str) -> FetchedPage:
         now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        url = canonicalize_fetch_url(url)
         parsed = urlparse(url)
         if parsed.scheme.lower() not in _ALLOWED_SCHEMES:
             return FetchedPage(
@@ -45,9 +69,13 @@ class HttpFetchAdapter(FetchAdapter):
                 error=f"Disallowed URL scheme: {parsed.scheme or 'none'}",
             )
 
+        host = (parsed.hostname or "").lower()
+        # SEC EDGAR requires a contact-style UA; general sites block unknown bot UAs.
+        ua = "AgentSearchResearch/1.0 (contact: research@example.org)" if host.endswith("sec.gov") else _BROWSER_UA
         headers = {
-            "User-Agent": self.user_agent,
-            "Accept": "text/html,application/xhtml+xml,application/pdf,application/json,text/plain;q=0.9,*/*;q=0.5",
+            "User-Agent": ua,
+            "Accept": "text/html,application/xhtml+xml,application/pdf,application/json,text/plain;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
         }
         try:
             async with httpx.AsyncClient(

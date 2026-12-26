@@ -10,7 +10,7 @@ from typing import Any
 from agentsearch.adapters.base import EmbedAdapter, FetchAdapter, SearchAdapter, SearchCandidate
 from agentsearch.adapters.embed_local import build_embed_adapter
 from agentsearch.adapters.fetch_fixture import FixtureFetchAdapter
-from agentsearch.adapters.fetch_http import HttpFetchAdapter
+from agentsearch.adapters.fetch_http import HttpFetchAdapter, canonicalize_fetch_url
 from agentsearch.adapters.search_fixture import FixtureSearchAdapter
 from agentsearch.adapters.search_tavily import TavilySearchAdapter
 from agentsearch.config import Settings, get_settings
@@ -150,17 +150,18 @@ class AgentSearchPipeline:
     # Internal fetch + access classify + parse + chunk + index
     # ------------------------------------------------------------------
     async def _ensure_indexed(self, url: str) -> tuple[StoredPage, list[StoredSlice]]:
-        cached = self.store.get_page(url)
+        canon_url = canonicalize_fetch_url(url)
+        cached = self.store.get_page(canon_url)
         if cached is not None:
-            return cached, self.store.get_slices_for_url(url)
+            return cached, self.store.get_slices_for_url(canon_url)
 
-        fetched = await self.fetch_adapter.fetch(url)
+        fetched = await self.fetch_adapter.fetch(canon_url)
         access = classify_access(fetched)
 
         if access.status != "ok":
             raw_hash = compute_content_hash(fetched.body.decode("utf-8", errors="replace"))
             page = StoredPage(
-                url=url,
+                url=canon_url,
                 final_url=fetched.final_url,
                 content_hash=raw_hash,
                 http_status=fetched.http_status,
@@ -184,7 +185,7 @@ class AgentSearchPipeline:
                 normalized_text="",
             )
             self.store.put_page(page)
-            self.store.replace_slices(url, [])
+            self.store.replace_slices(canon_url, [])
             return page, []
 
         parsed = dispatch_parse(
@@ -200,7 +201,7 @@ class AgentSearchPipeline:
             quality_hints=parsed.quality_hints,
         )
         chunked = chunk_document(
-            url,
+            canon_url,
             parsed,
             fetched_at=fetched.fetched_at,
             base_quality_score=qa.score,
@@ -217,7 +218,7 @@ class AgentSearchPipeline:
             reason = "Parser extracted zero readable slices"
 
         page = StoredPage(
-            url=url,
+            url=canon_url,
             final_url=fetched.final_url,
             content_hash=chunked.content_hash,
             http_status=fetched.http_status,
@@ -237,7 +238,7 @@ class AgentSearchPipeline:
             normalized_text=chunked.normalized_text,
         )
         self.store.put_page(page)
-        self.store.replace_slices(url, chunked.slices)
+        self.store.replace_slices(canon_url, chunked.slices)
         return page, chunked.slices
 
     # ------------------------------------------------------------------
@@ -456,7 +457,7 @@ class AgentSearchPipeline:
     def verify(self, req: VerifyRequest) -> VerifyResponse:
         # Auto-hydrate source_text from SQLite if citation URL is cached and caller didn't send it
         if req.source_text is None and req.citation is not None:
-            pg = self.store.get_page(req.citation.url, include_expired=True)
+            pg = self.store.get_page(canonicalize_fetch_url(req.citation.url), include_expired=True)
             if pg is not None and pg.normalized_text:
                 req = req.model_copy(update={"source_text": pg.normalized_text})
         return verify_claim(req)

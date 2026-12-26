@@ -17,7 +17,7 @@ from agentsearch.schemas import DateInfo
 _HEADING_TAGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 _BOILERPLATE_TAGS = {"nav", "footer", "aside", "header", "form"}
 _BOILERPLATE_CLASS_RE = re.compile(
-    r"(?:^|[\s_-])(nav|navbar|sidebar|footer|cookie|consent|banner|breadcrumb|social|share|newsletter|popup|modal|ads?|advert|promo|comments?)(?:$|[\s_-])",
+    r"(?:^|[\s_-])(nav|navbar|sidebar|footer|cookie|consent|banner|breadcrumb|social|share|newsletter|popup|modal|ads?|advert|promo)(?:$|[\s_-])",
     re.I,
 )
 _CHART_HINT_RE = re.compile(
@@ -28,8 +28,14 @@ _ISO_DATE_RE = re.compile(
     r"\b(20\d{2}|19\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?:[T ]([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?(?:Z|[+-]\d{2}:?\d{2})?)?\b"
 )
 _TEXT_DATE_RE = re.compile(
-    r"(?:last\s+updated|updated\s+on|updated|published\s+on|published|modified\s+on|modified)\s*[:\-]?\s*"
+    r"(?:last\s+updated|updated\s+on|updated|published\s+on|published|modified\s+on|modified)?\s*[:\-]?\s*"
     r"([A-Z][a-z]{2,8}\s+\d{1,2},?\s+(?:20\d{2}|19\d{2})|(?:20\d{2}|19\d{2})-\d{2}-\d{2}|\d{1,2}\s+[A-Z][a-z]{2,8}\s+(?:20\d{2}|19\d{2}))",
+    re.I,
+)
+_FINANCIAL_LABEL_RE = re.compile(
+    r"\b(balance\s+sheets?|statements?\s+of\s+(?:financial\s+position|operations|income|cash\s+flows)|"
+    r"consolidated\s+statements?|property,\s*plant|total\s+assets|goodwill|inventories|deferred\s+tax|"
+    r"medal\s+table|population\s+by|supported\s+versions|release\s+history|ordinances?)\b",
     re.I,
 )
 
@@ -202,7 +208,7 @@ def _table_to_structured_and_md(table: Tag) -> tuple[dict[str, Any], str]:
         tr = thead.find("tr")
         if tr:
             for cell in tr.find_all(["th", "td"]):
-                headers.append(neutralize_injection_text(cell.get_text(" ", strip=True)))
+                headers.append(neutralize_injection_text(cell.get_text(" ", strip=True)).replace("|", "\\|"))
 
     body_trs = table.find("tbody").find_all("tr", recursive=False) if table.find("tbody") else table.find_all("tr")
     for tr in body_trs:
@@ -227,18 +233,62 @@ def _table_to_structured_and_md(table: Tag) -> tuple[dict[str, Any], str]:
         return {"headers": [], "rows": [], "caption": caption}, ""
 
     if len(headers) < col_count:
-        headers = headers + [f"col_{i+1}" for i in range(len(headers), col_count)]
+        headers = headers + [""] * (col_count - len(headers))
     norm_rows = [r + [""] * (col_count - len(r)) for r in rows]
 
+    # Strip completely empty spacer columns (huge win for SEC EDGAR filings: 50-65% fewer tokens!)
+    keep_cols = [
+        ci
+        for ci in range(col_count)
+        if headers[ci].strip() or any(r[ci].strip() for r in norm_rows)
+    ]
+    if not keep_cols:
+        return {"headers": [], "rows": [], "caption": caption}, ""
+    headers = [headers[ci].strip() for ci in keep_cols]
+    norm_rows = [[r[ci] for ci in keep_cols] for r in norm_rows]
+
+    # Merge standalone currency symbol columns like ["$", "23,446"] -> ["$23,446"]
+    if len(headers) >= 3:
+        for ci in range(len(headers) - 1):
+            vals = [r[ci].strip() for r in norm_rows if r[ci].strip()]
+            if vals and all(v in {"$", "€", "£", "¥"} for v in vals):
+                for r in norm_rows:
+                    if r[ci].strip() in {"$", "€", "£", "¥"}:
+                        r[ci + 1] = f"{r[ci].strip()}{r[ci + 1]}".strip()
+                        r[ci] = ""
+                if headers[ci] and not headers[ci + 1]:
+                    headers[ci + 1] = headers[ci]
+                    headers[ci] = ""
+        # Re-drop any columns emptied by currency merge
+        keep2 = [ci for ci in range(len(headers)) if headers[ci] or any(r[ci].strip() for r in norm_rows)]
+        if keep2:
+            headers = [headers[ci] for ci in keep2]
+            norm_rows = [[r[ci] for ci in keep2] for r in norm_rows]
+
+    # Give any remaining unlabeled first column a clean name; drop trailing unlabeled empties
+    headers = [h if h else (f"col_{i+1}" if i > 0 else "Item") for i, h in enumerate(headers)]
+
+    # Synthesize a descriptive title when caption is absent (crucial for 200+ table SEC 10-Ks!)
+    inferred_label = caption
+    if not inferred_label:
+        row_labels = [r[0].strip() for r in norm_rows[:6] if r and r[0].strip() and len(r[0].strip()) <= 45]
+        hdr_preview = ", ".join(h for h in headers[:3] if h and not h.startswith("col_"))
+        if row_labels:
+            label_str = ", ".join(row_labels[:3])
+            inferred_label = f"{hdr_preview} | {label_str}" if hdr_preview else label_str
+        elif hdr_preview:
+            inferred_label = hdr_preview
+
+    col_count = len(headers)
     lines: list[str] = []
-    if caption:
-        lines.append(f"Table: {caption}")
+    if inferred_label:
+        lines.append(f"Table: {inferred_label[:120]}")
     lines.append("| " + " | ".join(headers) + " |")
     lines.append("| " + " | ".join(["---"] * col_count) + " |")
     for r in norm_rows:
         lines.append("| " + " | ".join(r) + " |")
 
-    return {"headers": headers, "rows": norm_rows, "caption": caption}, "\n".join(lines)
+    return {"headers": headers, "rows": norm_rows, "caption": inferred_label}, "\n".join(lines)
 
 
 def _extract_quality_hints(raw_soup: BeautifulSoup, soup: BeautifulSoup, raw_html: str) -> dict[str, Any]:
@@ -377,14 +427,21 @@ def parse_html(
                 if id(child) in seen_tables:
                     continue
                 seen_tables.add(id(child))
+                # Grab nearest short preceding prose line if it looks like a table heading
+                prev_label = prose_buf[-1].strip() if prose_buf and len(prose_buf[-1].strip()) <= 120 else ""
                 flush_prose()
                 struct, md = _table_to_structured_and_md(child)
                 if md:
+                    cap = struct.get("caption") or ""
+                    if prev_label and (_FINANCIAL_LABEL_RE.search(prev_label) or len(prev_label) <= 60):
+                        tbl_title = f"{prev_label} — {cap}"[:140] if cap and cap not in prev_label else prev_label[:140]
+                    else:
+                        tbl_title = (cap or f"{current_title()} (Table)")[:140]
                     blocks.append(
                         ParsedBlock(
                             kind="table",
                             heading_path=current_path(),
-                            title=struct.get("caption") or f"{current_title()} (Table)",
+                            title=tbl_title,
                             text=md,
                             structured_data=struct,
                         )
@@ -434,7 +491,12 @@ def parse_html(
                 st_tag = child.find(["title", "desc"])
                 st_text = neutralize_injection_text(st_tag.get_text(" ", strip=True)) if st_tag else ""
                 svg_txt = neutralize_injection_text(child.get_text(" ", strip=True))
-                label = aria or st_text or svg_txt[:180]
+                parts = [p for p in (st_text, aria, svg_txt[:180]) if p]
+                dedup_parts: list[str] = []
+                for p in parts:
+                    if not any(p.lower() in d.lower() for d in dedup_parts):
+                        dedup_parts.append(p)
+                label = " — ".join(dedup_parts)
                 if label and (_CHART_HINT_RE.search(label) or name == "canvas" or aria or st_text):
                     seen_charts.add(id(child))
                     flush_prose()
@@ -442,7 +504,7 @@ def parse_html(
                         ParsedBlock(
                             kind="chart",
                             heading_path=current_path(),
-                            title=aria or st_text or f"{current_title()} (Chart)",
+                            title=(st_text or aria or f"{current_title()} (Chart)")[:140],
                             text=f"[Chart/Visual] {label}",
                             extra={"vision_pending": True, "element": name, "aria_label": aria or None},
                         )

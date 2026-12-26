@@ -31,12 +31,24 @@ _ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
         "discount", "contract", "sla", "comparison", "competitor", "adoption",
         "revenue", "market", "business", "value", "quote",
     ),
+    "finance": (
+        "pricing", "price", "cost", "billing", "charge", "fee", "monthly", "annual",
+        "budget", "million", "dollar", "usd", "plan", "tier", "overage", "revenue",
+        "invoice", "expense", "balance sheet", "assets", "goodwill", "tax",
+    ),
     "research": (
         "paper", "arxiv", "study", "methodology", "dataset", "experiment", "table",
         "results", "evaluation", "ablation", "baseline", "citation", "survey",
         "statistical", "peer-reviewed",
     ),
 }
+
+_ROLE_STOP = frozenset(
+    {
+        "the", "and", "for", "with", "that", "from", "setting", "large", "small",
+        "person", "who", "role", "team", "user", "want", "needs", "about", "into",
+    }
+)
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
 
@@ -76,13 +88,20 @@ def _role_alignment(role: str, candidate: SearchCandidate, context: AgentContext
     if role_low in _ROLE_KEYWORDS:
         hits = [kw for kw in _ROLE_KEYWORDS[role_low] if kw in haystack]
         if hits:
-            boost += min(0.22, 0.06 * len(hits))
+            boost += min(0.24, 0.06 * len(hits))
             reasons.append(f"role_terms:{','.join(hits[:2])}")
-    elif role_low != "general":
-        # Generalizable fallback for arbitrary custom role names
-        if role_low in haystack:
-            boost += 0.14
-            reasons.append(f"custom_role:{role_low}")
+
+    # Generalizable matching for arbitrary multi-word role phrases (e.g. "disaster relief coordinator")
+    if role_low != "general":
+        role_words = [w.lower() for w in _TOKEN_RE.findall(role_low) if len(w) >= 3 and w.lower() not in _ROLE_STOP]
+        if role_words:
+            r_hits = [w for w in role_words if w in haystack]
+            if not r_hits:
+                # Prefix match for stem variants (e.g. "festival" / "festivals", "cook" / "cooking")
+                r_hits = [w for w in role_words if len(w) >= 5 and w[:5] in haystack]
+            if r_hits:
+                boost += min(0.32, 0.12 * len(r_hits))
+                reasons.append(f"role_match:{','.join(r_hits[:3])}")
 
     if context:
         if context.domain and context.domain.lower() in haystack:
@@ -187,11 +206,11 @@ def rank_candidates(
                 + sq_bonus
             )
         if qa.is_spam_like and not is_trusted:
-            final_score *= 0.55
+            final_score *= 0.25
             filtered["low_quality_spam"] += 1
 
         if is_trusted:
-            final_score += 0.20
+            final_score += 0.25
 
         reasons: list[str] = []
         if is_trusted:
@@ -214,6 +233,11 @@ def rank_candidates(
         )
 
     scored_items.sort(key=lambda item: item[0], reverse=True)
+
+    # If clean non-spam candidates exist, exclude clear spam from top results (#6)
+    non_spam = [it for it in scored_items if not any(f.startswith(("spam_", "suspicious_", "clickbait_", "hyphenated_", "keyword_stuffing")) for f in it[7])]
+    if non_spam:
+        scored_items = non_spam
 
     # Near-duplicate collapse via SimHash / Jaccard on title+snippet
     kept: list[FindResult] = []

@@ -143,7 +143,7 @@ def test_verify_and_validation_errors() -> None:
 
 
 def test_settings_defaults() -> None:
-    s = Settings()
+    s = Settings(_env_file=None)  # type: ignore[call-arg]
     assert s.search_provider == "fixture"
     assert s.fetch_provider == "fixture"
     assert s.embed_provider == "tfidf"

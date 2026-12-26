@@ -170,6 +170,14 @@ def classify_access(page: FetchedPage, *, visible_word_count: int | None = None)
     if not page.body or (not is_html and "pdf" not in ct and not raw_text.strip()):
         return AccessClassification("empty", "Response body is empty", ["empty_body"])
 
+    # Binary office/archive payloads we cannot parse as raw text
+    if any(tok in ct for tok in ("spreadsheetml", "wordprocessingml", "presentationml", "application/zip", "application/octet-stream", "ms-excel")):
+        return AccessClassification(
+            "error",
+            f"Unsupported binary document type: {ct.split(';')[0]}",
+            ["unsupported_binary"],
+        )
+
     # Handle PDF quickly
     if "pdf" in ct or page.body[:4] == b"%PDF":
         if len(page.body) < 128:
@@ -274,7 +282,13 @@ def classify_access(page: FetchedPage, *, visible_word_count: int | None = None)
             "Password login form dominates page with minimal public content",
             ["password_form"],
         )
-    if login_hits and words < 220:
+    if login_hits and words < 180 and (has_password_input or _LOGIN_PATH_RE.search(final_path)):
+        return AccessClassification(
+            "login_required",
+            f"Login wall detected ({login_hits[0]})",
+            [login_hits[0]],
+        )
+    if login_hits and words < 120:
         return AccessClassification(
             "login_required",
             f"Login wall detected ({login_hits[0]})",
@@ -303,13 +317,20 @@ def classify_access(page: FetchedPage, *, visible_word_count: int | None = None)
             ["spa_shell", f"scripts:{script_count}"],
         )
 
-    # 6. Empty content
+    # 6. Empty content (do not mark chart/SVG/infographic pages with alt/aria-label as empty!)
     if words < 5:
-        return AccessClassification(
-            "empty",
-            f"Minimal visible text extracted ({words} words)",
-            ["minimal_text"],
+        has_labeled_visual = bool(
+            soup.find("svg", attrs={"aria-label": True})
+            or soup.find("canvas", attrs={"aria-label": True})
+            or soup.find("img", attrs={"alt": lambda v: bool(v and len(str(v).strip()) >= 5)})
+            or (soup.find("svg") and soup.find("svg").find(["title", "desc"]))
         )
+        if not has_labeled_visual:
+            return AccessClassification(
+                "empty",
+                f"Minimal visible text extracted ({words} words)",
+                ["minimal_text"],
+            )
 
     # 7. Remaining HTTP 403 without challenge markers
     if code == 403:

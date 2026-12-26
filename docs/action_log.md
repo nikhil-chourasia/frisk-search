@@ -27,3 +27,11 @@
 - `P1-11` & `P1-12`: Created `eval/build_dataset.py` (95 dev cases + 29 held-out cases across all 9 benchmark problems w/ saved HTML/MD/CSV/PDF fixtures), `eval/baselines/naive.py`, `eval/metrics.py`, `eval/run.py`, `tests/test_eval_integrity.py` (anti-leak AST check + dataset validator). All 22 tests passing.
 - `P1-13`: Ran dev & held-out scorecards — dev **86/95 (90.5%)**, retrieval token reduction **96.2%** (overall **85.9%**); held-out **26/29 (89.7%)**, retrieval token reduction **97.5%** (overall **86.8%**), p50 `16 ms`, p95 `94–105 ms`. Saved real results (incl. `#6` spam-in-top-5, `dev_p1_01`, `dev_p2_10`, `dev_p7_10`, tiny-page overhead) to `docs/phase1_scorecard.md`.
 - **Gate:** Stopping cleanly at end of Phase 1 to wait for user review & approval before Phase 2.
+
+## 2026-12-26 — Official Benchmark Integration (`agent-search/1`)
+- Fetched `https://hack.produck.dev/flame/benchmark` (HTTP 200); extracted exact `agent-search/1` HTTP contract into `docs/benchmark_contract.md` and official `run-benchmark.sh` into `scripts/run-benchmark.sh`.
+- Built `src/agentsearch/benchmark_api.py` mounting root `POST /find`, `POST /inspect`, `POST /open` (strict byte limits 64 KiB / 64 KiB / 256 KiB, `warning`/`error` codes, `freshness.max_age_days`, `source.search_url`, host-scoped non-logged `account`).
+- Added `server.py` (`python server.py --port 8787`), `scripts/check_benchmark.sh`, `scripts/check_benchmark.ps1`, and `tests/test_benchmark_contract.py` (23/23 tests passing).
+- Caught & fixed a real cold-start `/find` timeout (`>20s`) caused by `tiktoken` attempting to download `cl100k_base` inside live HTTP requests (`core/tokens.py` now gates `tiktoken` behind `USE_TIKTOKEN=1`).
+- Official `scripts/run-benchmark.sh` smoke check **passed**: `Engine smoke check passed.`
+- Note: **Finals open Dec 26 at 12:30 UTC / 18:00 IST.** Practice is open (50 non-void practice runs, 1 non-void final).

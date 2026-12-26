@@ -255,3 +255,4 @@ def scan_text_for_injections(text: str, *, extra_flags: list[str] | None = None)
 def neutralize_injection_text(text: str) -> str:
     """Remove zero-width obfuscation characters from untrusted text."""
     return _ZERO_WIDTH_RE.sub("", text)
+

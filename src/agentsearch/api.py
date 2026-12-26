@@ -8,6 +8,7 @@ from typing import AsyncIterator
 from fastapi import FastAPI, HTTPException
 
 from agentsearch import __version__
+from agentsearch.benchmark_api import create_benchmark_router
 from agentsearch.config import Settings, get_settings
 from agentsearch.pipeline import AgentSearchPipeline, create_pipeline
 from agentsearch.schemas import (
@@ -82,6 +83,9 @@ def create_app(
     @app.post("/v1/verify", response_model=VerifyResponse)
     async def verify_endpoint(req: VerifyRequest) -> VerifyResponse:
         return _get_pipeline().verify(req)
+
+    # Mount official Hack the Flame 2.0 `agent-search/1` benchmark routes at root
+    app.include_router(create_benchmark_router(_get_pipeline))
 
     return app
 

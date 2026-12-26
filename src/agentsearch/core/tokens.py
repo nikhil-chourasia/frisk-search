@@ -11,10 +11,14 @@ _WORD_SPLIT_RE = re.compile(r"\w+|[^\w\s]", re.UNICODE)
 
 @lru_cache(maxsize=1)
 def _load_tiktoken_encoder():  # type: ignore[no-untyped-def]
+    import os
+
+    if os.environ.get("USE_TIKTOKEN", "0") != "1":
+        # Avoid blocking network downloads inside live HTTP requests.
+        return None
     try:
         import tiktoken
 
-        # Only use if cached/reachable quickly; fail gracefully offline.
         return tiktoken.get_encoding("cl100k_base")
     except Exception:
         return None
@@ -71,3 +75,4 @@ def truncate_to_tokens(text: str, max_tokens: int) -> tuple[str, bool]:
         else:
             hi = mid - 1
     return best.rstrip(), True
+

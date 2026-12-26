@@ -46,3 +46,4 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return a fresh Settings instance."""
     return Settings()
+

@@ -134,3 +134,4 @@ def parse_pdf(
         parse_warnings=warnings,
         quality_hints={"has_author": False, "has_canonical": False, "link_density": 0.0, "ad_markers": 0},
     )
+

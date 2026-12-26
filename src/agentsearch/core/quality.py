@@ -196,3 +196,4 @@ def jaccard_similarity(text_a: str, text_b: str) -> float:
     if not sa or not sb:
         return 0.0
     return len(sa & sb) / len(sa | sb)
+

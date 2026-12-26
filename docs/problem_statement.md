@@ -45,3 +45,4 @@
 - Extraction / layout: IBM Docling, Unstructured.io, SLICEmyPDF
 - Visual / charts: Graphscribe, ChartAI
 - Token reduction: LLMLingua, RECOMP, GPTCache
+

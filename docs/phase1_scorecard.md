@@ -45,3 +45,4 @@
 4. **#7 (`dev_p7_10`):** SVG chart `<svg aria-label="...">` slice not surfaced as top passage / dropped during HTML parsing.
 5. **Tiny-page token overhead (#7, #10 held-out):** Markdown formatting and `find` snippet metadata slightly exceed raw text size on tiny (<100-token) pages — prime target for Phase 2 token optimization (`LLMLingua`, lean response serialization, adaptive packing).
 6. **Note on corpus realism:** Phase 1 v1 fixtures are synthetic HTML/MD/CSV/PDF snapshots for repeatable unit/integration benchmarking. Phase 2 should add harder real-world/adversarial pages (obfuscated injections, multi-page PDF tables, real PNG charts, non-English UTF-8, conflicting dates, and an OOD surprise suite for secret #8).
+

@@ -369,3 +369,4 @@ class SQLiteStore:
         else:
             row = self._conn.execute("SELECT COUNT(*) FROM provenance_log").fetchone()
         return int(row[0]) if row else 0
+

@@ -203,3 +203,4 @@ def test_hashing_embed_adapter() -> None:
     sim_related = float(np.dot(vecs[0], vecs[1]))
     sim_unrelated = float(np.dot(vecs[0], vecs[2]))
     assert sim_related > sim_unrelated
+

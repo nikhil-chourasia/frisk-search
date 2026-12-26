@@ -254,3 +254,4 @@ def dispatch_parse(
     if "csv" in ct:
         return parse_csv_doc(text, fallback_meta=fallback_meta)
     return parse_markdown_or_text(text, content_type=ct.split(";")[0] or "text/plain", fallback_meta=fallback_meta)
+

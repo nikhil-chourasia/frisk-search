@@ -105,3 +105,4 @@ class HttpFetchAdapter(FetchAdapter):
                 fetched_at=now_iso,
                 error=f"http_error: {exc}",
             )
+

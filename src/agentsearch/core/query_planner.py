@@ -60,3 +60,4 @@ def plan_query(query: str, *, freshness: str | None = None, decompose: bool = Tr
     # Always keep the original query too only if no split occurred
     sub_queries = dedup[:max_subqueries] if len(dedup) >= 2 else [orig]
     return QueryPlan(original_query=orig, sub_queries=sub_queries, time_sensitive=ts)
+

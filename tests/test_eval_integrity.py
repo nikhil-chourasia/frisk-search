@@ -47,3 +47,4 @@ def test_datasets_have_required_counts_and_valid_fixtures() -> None:
         for doc in corpus["documents"]:
             fpath = root / "fixtures" / doc["file"]
             assert fpath.exists(), f"Missing fixture file {fpath}"
+

@@ -87,3 +87,4 @@ class TavilySearchAdapter(SearchAdapter):
                 )
             )
         return [c for c in candidates if c.url]
+

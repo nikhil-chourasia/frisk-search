@@ -147,3 +147,4 @@ async def test_mcp_server_registers_all_four_tools(tmp_path: Path) -> None:
         assert {"find", "inspect", "open", "verify"}.issubset(names)
     finally:
         pipe.close()
+

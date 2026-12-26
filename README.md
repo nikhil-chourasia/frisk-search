@@ -18,3 +18,4 @@ uv run pytest
 ```
 
 Full architecture, real benchmark results, and demo guide will be added in Phase 2.
+

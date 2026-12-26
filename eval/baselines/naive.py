@@ -94,3 +94,4 @@ class NaiveBaseline:
             latency_ms=int((time.perf_counter() - t0) * 1000),
             statuses={url: "ok" if txt.strip() else "empty"},
         )
+

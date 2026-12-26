@@ -102,3 +102,4 @@ def test_query_planner_hybrid_retrieval_and_packer() -> None:
     ids = [p[0].slice_id for p in packed.selected]
     assert "s4" not in ids  # injection quarantined
     assert not ("s2" in ids and "s3" in ids)  # dup suppressed
+

@@ -140,3 +140,4 @@ def render_scorecard_md(summary: dict[str, Any], *, dataset: str, split: str) ->
         )
     lines.append("")
     return "\n".join(lines)
+

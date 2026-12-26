@@ -88,3 +88,4 @@ class LLMAdapter(ABC):
     @abstractmethod
     async def complete(self, prompt: str, *, system: str = "", max_tokens: int = 256) -> str:
         """Generate completion text."""
+

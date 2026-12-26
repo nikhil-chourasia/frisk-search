@@ -117,3 +117,4 @@ def test_token_counter_and_truncation() -> None:
     same, truncated2 = truncate_to_tokens("short text", 50)
     assert truncated2 is False
     assert same == "short text"
+

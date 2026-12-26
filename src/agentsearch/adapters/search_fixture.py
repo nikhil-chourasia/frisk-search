@@ -143,3 +143,4 @@ class FixtureSearchAdapter(SearchAdapter):
                 )
             )
         return results
+

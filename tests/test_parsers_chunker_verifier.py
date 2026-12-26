@@ -121,3 +121,4 @@ def test_verifier_supported_contradicted_not_found_and_tamper() -> None:
     )
     assert tampered.verdict == "not_found"
     assert tampered.quote_match is False
+

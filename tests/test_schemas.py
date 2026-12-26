@@ -147,3 +147,4 @@ def test_settings_defaults() -> None:
     assert s.search_provider == "fixture"
     assert s.fetch_provider == "fixture"
     assert s.embed_provider == "tfidf"
+

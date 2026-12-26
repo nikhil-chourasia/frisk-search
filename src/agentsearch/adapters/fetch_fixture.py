@@ -93,3 +93,4 @@ class FixtureFetchAdapter(FetchAdapter):
                 "title": doc.get("title"),
             },
         )
+

@@ -320,3 +320,4 @@ def classify_access(page: FetchedPage, *, visible_word_count: int | None = None)
         f"HTTP {code or 200}; readable content ({words} words)",
         ["readable"],
     )
+

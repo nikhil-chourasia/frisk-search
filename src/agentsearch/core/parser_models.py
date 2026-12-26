@@ -31,3 +31,4 @@ class ParsedDocument:
     hidden_texts: list[str] = field(default_factory=list)
     parse_warnings: list[str] = field(default_factory=list)
     quality_hints: dict[str, Any] = field(default_factory=dict)
+

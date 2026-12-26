@@ -496,3 +496,4 @@ def create_pipeline(settings: Settings | None = None) -> AgentSearchPipeline:
 
 def serialize_compact(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False)
+

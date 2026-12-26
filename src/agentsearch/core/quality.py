@@ -50,19 +50,29 @@ _SPAM_PHRASES = (
     "click here to claim",
     "affiliate disclosure",
     "commission if you buy",
+    "we may earn a commission",
+    "as an amazon associate",
     "coupon code",
     "promo code",
     "free crack",
     "keygen download",
     "best deals 20",
     "sponsored post",
+    "sponsored content",
+    "paid partnership",
     "SEO agency",
     "guaranteed results",
+    "mirror of",
+    "republished from",
+    "scraped from",
 )
 _CLICKBAIT_RE = re.compile(
     r"\b(?:top|the\s+\d+|best)\s+\d{1,3}\s+(?:best|amazing|secret|insane|ultimate|must-have|free|top)\b|"
-    r"\b\d{1,3}\s+best\s+\w+(?:\s+\w+){0,3},?\s+ranked\b|"
-    r"\bcompared\s+by\s+experts\b",
+    r"\b\d{1,3}\s+best\s+\w+(?:\s+\w+){0,3},?\s+(?:ranked|reviewed|tested|you\s+should|in\s+20\d{2})\b|"
+    r"\bcompared\s+by\s+experts\b|"
+    r"\bbuying\s+guide\b|"
+    r"\bultimate\s+roundup\b|"
+    r"\btop\s+\d{1,2}\s+\w+\s+for\s+20\d{2}\b",
     re.I,
 )
 _EMPIRICAL_BENCHMARK_RE = re.compile(

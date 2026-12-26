@@ -22,7 +22,7 @@ from agentsearch.core.packer import pack_slices
 from agentsearch.core.parser_formats import dispatch_parse
 from agentsearch.core.quality import score_quality
 from agentsearch.core.query_planner import plan_query
-from agentsearch.core.retrieval import score_slices_hybrid
+from agentsearch.core.retrieval import build_slice_preview_clues, score_slices_hybrid
 from agentsearch.core.tokens import count_tokens
 from agentsearch.core.verifier import verify_claim
 from agentsearch.schemas import (
@@ -288,7 +288,7 @@ class AgentSearchPipeline:
         outline: list[OutlineEntry] = []
         used_tokens = 0
         for sl, rel in ranked_slices:
-            preview = sl.text.replace("\n", " ").strip()[:120]
+            preview = build_slice_preview_clues(sl, query=req.query, max_chars=160)
             entry = OutlineEntry(
                 slice_id=sl.slice_id,
                 kind=sl.kind,  # type: ignore[arg-type]
@@ -403,6 +403,7 @@ class AgentSearchPipeline:
             max_tokens=req.max_tokens,
             already_seen_ids=seen_ids,
             include_flagged=req.include_flagged,
+            query=req.query or "",
         )
 
         passages: list[Passage] = []
@@ -410,6 +411,9 @@ class AgentSearchPipeline:
             if sl.kind == "chart" and sl.extra.get("vision_pending"):
                 known_gaps.append(f"chart_vision_pending:{sl.slice_id}")
             sdata = StructuredTableData.model_validate(sl.structured_data) if sl.structured_data else None
+            extra = dict(sl.extra)
+            if txt != sl.text:
+                extra["trimmed_to_budget"] = True
             passages.append(
                 Passage(
                     slice_id=sl.slice_id,
@@ -430,7 +434,7 @@ class AgentSearchPipeline:
                     quality_score=sl.quality_score,
                     relevance_score=rel,
                     tokens=toks,
-                    extra=sl.extra,
+                    extra=extra,
                 )
             )
 

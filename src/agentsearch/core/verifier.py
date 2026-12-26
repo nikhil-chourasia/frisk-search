@@ -15,9 +15,38 @@ from agentsearch.schemas import EvidenceSpan, VerifyRequest, VerifyResponse
 
 _WORD_RE = re.compile(r"[a-z0-9][a-z0-9._-]*", re.I)
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
-_NUM_RE = re.compile(r"(?<!\w)(\d+(?:[.,]\d+)?)\s*(%|ms|s|sec|seconds?|gb|mb|kb|tb|x|usd|\$|€|£|k|m|b)?\b", re.I)
+_NUM_RE = re.compile(
+    r"(?:(?P<prefix>[$€£¥])\s*)?(?<!\w)(?P<num>\d+(?:,\d{3})*(?:\.\d+)?)\s*"
+    r"(?P<unit>%|[$€£]|(?:percent|ms|sec|seconds?|gb|mb|kb|tb|usd|eur|gbp|thousand|million|billion|[sxkmb])(?=\b))?",
+    re.I,
+)
 _NEG_WORDS = frozenset({"not", "never", "no", "none", "without", "cannot", "can't", "doesn't", "don't", "isn't", "aren't", "wasn't", "weren't", "won't", "fails", "unsupported", "disabled", "deprecated", "false"})
 _STOP = frozenset({"the", "a", "an", "is", "are", "was", "were", "be", "to", "of", "in", "on", "for", "with", "that", "this", "it", "as", "by", "at", "or", "and", "from"})
+_ANTONYM_PAIRS: tuple[tuple[str, str], ...] = (
+    ("increase", "decrease"),
+    ("increased", "decreased"),
+    ("rose", "fell"),
+    ("higher", "lower"),
+    ("above", "below"),
+    ("enable", "disable"),
+    ("enabled", "disabled"),
+    ("allow", "prohibit"),
+    ("allowed", "prohibited"),
+    ("support", "unsupport"),
+    ("supported", "unsupported"),
+    ("active", "deprecated"),
+    ("profit", "loss"),
+    ("surplus", "deficit"),
+)
+_SCALE_NORM = {
+    "thousand": "k",
+    "million": "m",
+    "billion": "b",
+    "percent": "%",
+    "$": "usd",
+    "€": "eur",
+    "£": "gbp",
+}
 
 
 def _stem(word: str) -> str:
@@ -55,10 +84,50 @@ def _has_negation(text: str) -> bool:
 def _extract_numbers(text: str) -> set[tuple[str, str]]:
     out: set[tuple[str, str]] = set()
     for m in _NUM_RE.finditer(text):
-        num = m.group(1).replace(",", "")
-        unit = (m.group(2) or "").lower().rstrip("s")
+        num = m.group("num").replace(",", "")
+        # Normalize trailing .00 for exact matching (e.g. 12.0 == 12)
+        if "." in num:
+            stripped = num.rstrip("0").rstrip(".")
+            num = stripped or "0"
+        raw_unit = (m.group("unit") or "").lower().rstrip("s")
+        raw_prefix = (m.group("prefix") or "").lower()
+        unit = _SCALE_NORM.get(raw_unit, raw_unit)
+        if not unit and raw_prefix:
+            unit = _SCALE_NORM.get(raw_prefix, raw_prefix)
         out.add((num, unit))
     return out
+
+
+def _num_val_eq(cn: str, cu: str, ev_nums: set[tuple[str, str]]) -> bool:
+    """Return True if (cn, cu) matches any passage number directly or via %<->decimal."""
+    for en, eu in ev_nums:
+        if cn == en:
+            if not cu or not eu or cu == eu or (cu in {"usd", "eur", "gbp"} and eu in {"usd", "eur", "gbp"} and cu == eu):
+                return True
+            if cu not in {"k", "m", "b", "%"} and eu not in {"k", "m", "b", "%"}:
+                return True
+        # Percent <-> decimal equivalence (e.g., 12% == 0.12)
+        try:
+            cf = float(cn)
+            ef = float(en)
+        except ValueError:
+            continue
+        if cu == "%" and not eu and abs((cf / 100.0) - ef) < 1e-6:
+            return True
+        if eu == "%" and not cu and abs((ef / 100.0) - cf) < 1e-6:
+            return True
+    return False
+
+
+def _has_antonym_conflict(claim: str, evidence: str) -> tuple[str, str] | None:
+    cw = {w.lower() for w in re.findall(r"[a-z]+", claim.lower())}
+    ew = {w.lower() for w in re.findall(r"[a-z]+", evidence.lower())}
+    for a, b in _ANTONYM_PAIRS:
+        if (a in cw and b in ew and b not in cw and a not in ew):
+            return (a, b)
+        if (b in cw and a in ew and a not in cw and b not in ew):
+            return (b, a)
+    return None
 
 
 def verify_claim(req: VerifyRequest) -> VerifyResponse:
@@ -161,22 +230,35 @@ def verify_claim(req: VerifyRequest) -> VerifyResponse:
     whole_terms = _content_terms(req.passage_text) - _aux
     whole_non_num_ov = len(claim_non_num & whole_terms) / max(len(claim_non_num), 1) if claim_non_num else 0.0
 
-    # Contradiction 1: conflicting numbers when subject matches well
-    if claim_nums and non_num_overlap >= 0.45:
-        ev_num_vals = {n for n, _ in ev_nums}
-        claim_num_vals = {n for n, _ in claim_nums}
-        if ev_nums and not claim_num_vals.issubset(ev_num_vals):
-            # Different numbers present for the same sentence subject
-            missing = sorted(claim_num_vals - ev_num_vals)
-            found = sorted(ev_num_vals)
+    # Contradiction 1: conflicting numbers (incl. scale/unit conflicts, allowing %<->decimal)
+    if claim_nums and non_num_overlap >= 0.45 and ev_nums:
+        unmatched = [(cn, cu) for cn, cu in claim_nums if not _num_val_eq(cn, cu, ev_nums)]
+        if unmatched:
+            # Distinguish pure numeric mismatch vs scale/unit conflict
+            ev_num_vals = {n for n, _ in ev_nums}
+            claim_num_vals = {n for n, _ in unmatched}
+            if not claim_num_vals.issubset(ev_num_vals):
+                missing = sorted(claim_num_vals)
+                found = sorted(ev_num_vals)
+                return VerifyResponse(
+                    verdict="contradicted",
+                    method="numeric_conflict_check",
+                    confidence=0.88,
+                    hash_match=hash_match,
+                    quote_match=quote_match,
+                    evidence_span=evidence,
+                    notes=f"claim numbers {missing} conflict with passage numbers {found}",
+                )
+            cn, cu = unmatched[0]
+            matching_units = sorted({eu for en, eu in ev_nums if en == cn and eu})
             return VerifyResponse(
                 verdict="contradicted",
-                method="numeric_conflict_check",
-                confidence=0.88,
+                method="numeric_unit_conflict_check",
+                confidence=0.86,
                 hash_match=hash_match,
                 quote_match=quote_match,
                 evidence_span=evidence,
-                notes=f"claim numbers {missing} conflict with passage numbers {found}",
+                notes=f"unit conflict for {cn}: claim={cu} vs passage={matching_units}",
             )
 
     # Contradiction 2: polarity / negation flip (also supports coreference "It does not ..." and frequency vs "never")
@@ -194,10 +276,30 @@ def verify_claim(req: VerifyRequest) -> VerifyResponse:
             notes="negation polarity mismatch between claim and passage",
         )
 
-    # Support check: exact numbers present + strong lexical alignment
-    nums_supported = all(n in {x for x, _ in passage_nums} for n, _ in claim_nums)
+    # Contradiction 3: directional / status antonym conflict on aligned subject
+    if non_num_overlap >= 0.45 and _has_negation(req.claim) == _has_negation(ev_text):
+        ant = _has_antonym_conflict(req.claim, ev_text)
+        if ant is not None:
+            return VerifyResponse(
+                verdict="contradicted",
+                method="antonym_polarity_check",
+                confidence=0.80,
+                hash_match=hash_match,
+                quote_match=quote_match,
+                evidence_span=evidence,
+                notes=f"directional/status conflict: claim '{ant[0]}' vs passage '{ant[1]}'",
+            )
+
+    # Support check: exact numbers (or %<->decimal equivalents) present + strong lexical alignment
+    nums_supported = all(_num_val_eq(cn, cu, passage_nums) for cn, cu in claim_nums)
+    cit_note = ""
+    if req.citation is not None:
+        cit_note = f"offsets={req.citation.char_start}:{req.citation.char_end} hash={req.citation.content_hash[:19]}"
     if nums_supported and (best_overlap >= 0.65 or (non_num_overlap >= 0.65 and claim_nums)):
         conf = min(0.96, 0.72 + 0.24 * max(best_overlap, non_num_overlap))
+        note_parts = list(notes) + (["aligned terms and numbers"] if not notes else [])
+        if cit_note:
+            note_parts.append(cit_note)
         return VerifyResponse(
             verdict="supported",
             method="hash_and_verbatim_match" if hash_match else "lexical_and_numeric_check",
@@ -205,7 +307,7 @@ def verify_claim(req: VerifyRequest) -> VerifyResponse:
             hash_match=hash_match,
             quote_match=quote_match,
             evidence_span=evidence,
-            notes="; ".join(notes) or "aligned terms and numbers",
+            notes="; ".join(note_parts),
         )
 
     if nums_supported and claim_nums and (

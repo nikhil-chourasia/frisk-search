@@ -7,9 +7,20 @@ import re
 from datetime import datetime, timedelta, timezone
 
 _TIME_SENSITIVE_RE = re.compile(
-    r"\b(latest|current|currently|today|recent|recently|new|newest|now|updated?|release|"
-    r"changelog|version|cve-\d{4}-\d+|advisory|pricing|price|status|breaking|this\s+(?:year|month|week)|"
-    r"2025|2026|2027|q[1-4]\s+202[5-7])\b",
+    r"\b(latest|current|currently|today|recent|recently|new|newest|now|updated?|release|releases|"
+    r"changelog|version|cve-\d{4}-\d+|advisory|pricing|price|status|breaking|effective|revised|"
+    r"filing|10-[kq]|20-f|fiscal|annual\s+report|this\s+(?:year|month|week)|"
+    r"202[4-9]|2030|q[1-4]\s+202[4-9])\b",
+    re.I,
+)
+
+_SUPERSEDED_URL_RE = re.compile(
+    r"/(?:archive|archives?|legacy|old|deprecated|superseded|historical|outdated|v0|v1|eol|retired|past)(?:/|$|-|_)",
+    re.I,
+)
+_SUPERSEDED_TEXT_RE = re.compile(
+    r"\b(?:deprecated|superseded|outdated|end[- ]of[- ]life|eol|no\s+longer\s+(?:supported|maintained|current)|"
+    r"historical\s+archive|archived\s+version|replaced\s+by|see\s+(?:the\s+)?(?:newer|latest|updated)\s+version)\b",
     re.I,
 )
 
@@ -34,12 +45,21 @@ def parse_dt(value: str | None) -> datetime | None:
         return dt.astimezone(timezone.utc)
     except ValueError:
         pass
-    for fmt in ("%Y-%m-%d", "%Y/%m/%d"):
+    norm = re.sub(r"\s+", " ", s.replace("Sept ", "Sep ").replace(",", "")).strip()
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d", "%B %d %Y", "%b %d %Y", "%d %B %Y", "%d %b %Y"):
         try:
-            return datetime.strptime(s, fmt).replace(tzinfo=timezone.utc)
+            return datetime.strptime(norm, fmt).replace(tzinfo=timezone.utc)
         except ValueError:
             continue
     return None
+
+
+def is_superseded_or_archived(*, url: str = "", title: str = "", snippet: str = "") -> bool:
+    """Detect archived, legacy, deprecated, or explicitly superseded page versions."""
+    if url and _SUPERSEDED_URL_RE.search(url.lower()):
+        return True
+    blob = f"{title} {snippet}".strip()
+    return bool(blob and _SUPERSEDED_TEXT_RE.search(blob))
 
 
 def get_reference_now(override_iso: str | None = None) -> datetime:

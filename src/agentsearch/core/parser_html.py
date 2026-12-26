@@ -31,7 +31,9 @@ _ISO_DATE_RE = re.compile(
     r"\b(20\d{2}|19\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?:[T ]([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?(?:Z|[+-]\d{2}:?\d{2})?)?\b"
 )
 _TEXT_DATE_RE = re.compile(
-    r"(?:last\s+updated|updated\s+on|updated|published\s+on|published|modified\s+on|modified)?\s*[:\-]?\s*"
+    r"(?:last\s+updated|updated\s+on|updated|published\s+on|published|modified\s+on|modified|"
+    r"effective\s+date|effective\s+as\s+of|effective|revised\s+on|revised|filed\s+on|filed|"
+    r"as\s+of|for\s+the\s+fiscal\s+year\s+ended|period\s+ended)?\s*[:\-]?\s*"
     r"([A-Z][a-z]{2,8}\s+\d{1,2},?\s+(?:20\d{2}|19\d{2})|(?:20\d{2}|19\d{2})-\d{2}-\d{2}|\d{1,2}\s+[A-Z][a-z]{2,8}\s+(?:20\d{2}|19\d{2}))",
     re.I,
 )
@@ -157,7 +159,7 @@ def _extract_dates(soup: BeautifulSoup, raw_html: str, fallback_meta: dict[str, 
         if nd:
             label = m.group(0).lower()
             found_dates.append(("text_cue", nd))
-            if any(k in label for k in ("updat", "modif")) and not updated:
+            if any(k in label for k in ("updat", "modif", "revis", "effective", "as of")) and not updated:
                 updated = nd
                 if confidence < 0.65:
                     source = "text:updated"
@@ -165,7 +167,7 @@ def _extract_dates(soup: BeautifulSoup, raw_html: str, fallback_meta: dict[str, 
             elif not published:
                 published = nd
                 if confidence < 0.6:
-                    source = "text:published"
+                    source = "text:filed" if ("filed" in label or "fiscal" in label or "period" in label) else "text:published"
                     confidence = 0.6
 
     # 5. Sidecar fixture metadata fallback

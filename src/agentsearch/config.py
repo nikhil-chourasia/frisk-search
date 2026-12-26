@@ -36,6 +36,14 @@ class Settings(BaseSettings):
     default_find_max_tokens: int = Field(default=600, ge=50, le=8000)
     default_inspect_max_tokens: int = Field(default=500, ge=50, le=8000)
     default_open_max_tokens: int = Field(default=600, ge=50, le=16000)
+    bench_open_max_tokens: int = Field(default=2400, ge=100, le=16000)
+
+    # Optional heavy adapters (all disabled by default; never break offline CPU runs)
+    enable_docling: bool = False
+    enable_crawl4ai: bool = False
+    enable_llmlingua: bool = False
+    enable_gptcache: bool = False
+    enable_axguard: bool = False
 
     cache_ttl_seconds: int = 3600
     host: str = "127.0.0.1"

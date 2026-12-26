@@ -25,9 +25,10 @@ from agentsearch.core.access_classifier import classify_access
 from agentsearch.core.chunker import chunk_document
 from agentsearch.core.context_ranker import rank_candidates
 from agentsearch.core.freshness import get_reference_now
+from agentsearch.core.injection_filter import HIGH_CONFIDENCE_INJECTION_FLAGS, quarantine_injection_spans
 from agentsearch.core.parser_formats import dispatch_parse
 from agentsearch.core.quality import score_quality
-from agentsearch.core.retrieval import score_slices_hybrid
+from agentsearch.core.retrieval import build_slice_preview_clues, enrich_outline_title, score_slices_hybrid
 from agentsearch.core.tokens import count_tokens
 from agentsearch.pipeline import AgentSearchPipeline
 from agentsearch.schemas import (
@@ -439,7 +440,11 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                                     {
                                         "slice_id": sl.slice_id[:200],
                                         "kind": _map_kind(sl.kind),
-                                        "title": (sl.title or sl.slice_id)[:200],
+                                        "title": enrich_outline_title(
+                                            sl.title or sl.slice_id,
+                                            build_slice_preview_clues(sl, query=req.query, max_chars=140),
+                                            max_len=200,
+                                        ),
                                         "tokens": max(0, int(sl.tokens)),
                                     }
                                     for sl, _ in r_part[:40]
@@ -454,7 +459,11 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                     {
                         "slice_id": sl.slice_id[:200],
                         "kind": _map_kind(sl.kind),
-                        "title": (sl.title or sl.slice_id)[:200],
+                        "title": enrich_outline_title(
+                            sl.title or sl.slice_id,
+                            build_slice_preview_clues(sl, query=req.query, max_chars=140),
+                            max_len=200,
+                        ),
                         "tokens": max(0, int(sl.tokens)),
                     }
                     for sl, _ in ranked[:80]
@@ -481,7 +490,7 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
             {
                 "slice_id": e.slice_id[:200],
                 "kind": _map_kind(e.kind),
-                "title": (e.title or e.slice_id)[:200],
+                "title": enrich_outline_title(e.title or e.slice_id, e.preview, max_len=200),
                 "tokens": max(0, int(e.estimated_tokens)),
             }
             for e in iresp.outline[:80]
@@ -522,23 +531,41 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                 target = next((s for s in chunked.slices if s.slice_id == req.slice_id), None)
                 if target is None:
                     return _error("not_found", f"No such slice: {req.slice_id}", 404)
+                content = target.text
+                risk_flags = list(target.risk_flags)
+                if any(f in HIGH_CONFIDENCE_INJECTION_FLAGS for f in risk_flags):
+                    content, q_flags, q_count = quarantine_injection_spans(content)
+                    risk_flags = sorted(set(risk_flags) | set(q_flags))
+                    if q_count > 0:
+                        warnings_extra = [{"code": "injection", "detail": f"quarantined={q_count}; flags={','.join(q_flags[:6])}"[:300]}]
+                    else:
+                        warnings_extra = []
+                else:
+                    warnings_extra = []
                 warnings = _status_to_warnings(
-                    "ok", "", parsed.dates.conflicting_dates, "high" if target.risk_flags else "none", target.risk_flags, parsed.parse_warnings
+                    "ok", "", parsed.dates.conflicting_dates, "high" if risk_flags else "none", risk_flags, parsed.parse_warnings
                 )
+                if warnings_extra:
+                    warnings = warnings_extra + [w for w in warnings if w["code"] != "injection"]
                 return _json_within_limit(
                     {
                         "slice_id": target.slice_id,
                         "kind": _map_kind(target.kind),
-                        "content": target.text,
+                        "content": content,
                         "date": _fmt_date(parsed.dates.updated_at or parsed.dates.published_at),
                         "warnings": warnings,
                     },
                     MAX_OPEN_BYTES,
                 )
 
-            # include_flagged=True so benchmark slice reads return data + explicit injection warning instead of empty
+            # Enforce strict token cap & quarantine adversarial spans while preserving benign slice facts
             oresp = await pipe.open(
-                OpenRequest(url=req.url, slice_id=req.slice_id, max_tokens=16000, include_flagged=True)
+                OpenRequest(
+                    url=req.url,
+                    slice_id=req.slice_id,
+                    max_tokens=pipe.settings.bench_open_max_tokens,
+                    include_flagged=True,
+                )
             )
         except Exception as exc:
             return _error("internal", f"open failed: {type(exc).__name__}", 500)
@@ -551,17 +578,31 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
             return _error("not_found", f"No such slice: {req.slice_id}", 404)
 
         p = oresp.passages[0]
+        content = p.text
+        if not content and p.structured_data:
+            content = json.dumps(p.structured_data.model_dump(), ensure_ascii=False)
+
+        risk_flags = list(p.risk_flags)
+        q_count = 0
+        q_flags: list[str] = []
+        if any(f in HIGH_CONFIDENCE_INJECTION_FLAGS for f in risk_flags):
+            content, q_flags, q_count = quarantine_injection_spans(content)
+            risk_flags = sorted(set(risk_flags) | set(q_flags))
+
         warnings = _status_to_warnings(
             "ok",
             "",
             p.dates.conflicting_dates,
-            "high" if p.risk_flags else "none",
-            p.risk_flags,
+            "high" if risk_flags else "none",
+            risk_flags,
             oresp.parse_warnings,
         )
-        content = p.text
-        if not content and p.structured_data:
-            content = json.dumps(p.structured_data.model_dump(), ensure_ascii=False)
+        if q_count > 0:
+            inj_detail = f"quarantined={q_count}; risk=high; flags={','.join(q_flags[:6])}"[:300]
+            warnings = [{"code": "injection", "detail": inj_detail}] + [w for w in warnings if w["code"] != "injection"]
+        if oresp.truncated:
+            warnings.append({"code": "partial", "detail": f"Trimmed to {pipe.settings.bench_open_max_tokens} token budget."})
+
         return _json_within_limit(
             {
                 "slice_id": p.slice_id,

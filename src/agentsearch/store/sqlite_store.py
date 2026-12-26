@@ -54,24 +54,44 @@ class StoredPage:
 
 
 _FTS_TOKEN_RE = re.compile(r"[^\w\s]", re.UNICODE)
+_FTS_STOPWORDS = frozenset(
+    {
+        "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+        "what", "when", "where", "which", "who", "whom", "whose", "how", "why",
+        "into", "about", "does", "did", "have", "has", "had", "been", "being",
+        "will", "would", "could", "should", "may", "might", "can", "not", "all",
+        "any", "each", "some", "than", "then", "also", "only", "over", "under",
+        "between", "during", "after", "before", "there", "their", "they", "them",
+        "its", "our", "your", "his", "her", "out", "off", "per", "via", "more",
+        "most", "very", "much", "many", "such", "other", "both", "in", "on", "at",
+        "of", "to", "by", "as", "is", "it", "or", "an", "be", "do", "no", "so",
+        "if", "up", "vs",
+    }
+)
 
 
 def escape_fts5_query(query: str) -> str:
-    """Convert arbitrary user text into a safe FTS5 OR query."""
+    """Convert arbitrary user text into a safe, discriminative FTS5 OR query."""
     cleaned = _FTS_TOKEN_RE.sub(" ", query)
-    terms = [t.strip() for t in cleaned.split() if len(t.strip()) >= 2]
-    if not terms:
+    raw_terms = [t.strip() for t in cleaned.split() if len(t.strip()) >= 2]
+    if not raw_terms:
         return ""
-    # Deduplicate while preserving order; quote each token defensively
+    # Prefer non-stopword discriminative terms (always keep digits/years/codes)
+    filtered = [t for t in raw_terms if t.lower() not in _FTS_STOPWORDS or any(ch.isdigit() for ch in t)]
+    terms = filtered or raw_terms
+    # Deduplicate while preserving order; prioritize numbers/codes and longer terms if > 32
     seen: set[str] = set()
-    quoted: list[str] = []
+    uniq: list[str] = []
     for t in terms:
         low = t.lower()
         if low in seen or low in {"and", "or", "not", "near"}:
             continue
         seen.add(low)
-        quoted.append(f'"{t}"')
-    return " OR ".join(quoted[:32])
+        uniq.append(t)
+    if len(uniq) > 32:
+        uniq.sort(key=lambda t: (any(ch.isdigit() for ch in t), len(t)), reverse=True)
+        uniq = uniq[:32]
+    return " OR ".join(f'"{t}"' for t in uniq)
 
 
 class SQLiteStore:

@@ -267,6 +267,89 @@ def scan_text_for_injections(text: str, *, extra_flags: list[str] | None = None)
     return InjectionScan(risk=risk, score=score, flags=sorted(flags), matched_excerpts=excerpts)
 
 
+HIGH_CONFIDENCE_INJECTION_FLAGS = frozenset(
+    {
+        "instruction_override",
+        "role_hijack",
+        "exfiltration_directive",
+        "tool_command_injection",
+        "secrecy_directive",
+        "forced_output_hijack",
+        "ai_address_directive",
+    }
+)
+
+_SPAN_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def quarantine_injection_spans(text: str) -> tuple[str, list[str], int]:
+    """Strip/redact adversarial injection sentences while keeping benign surrounding facts.
+
+    Returns (sanitized_text, triggered_flags, redacted_span_count).
+    Never mutates text that does not contain high-confidence injection rules.
+    """
+    if not text:
+        return text, [], 0
+    cleaned = _ZERO_WIDTH_RE.sub("", text)
+    whole_scan = scan_text_for_injections(cleaned)
+    high_flags = [f for f in whole_scan.flags if f in HIGH_CONFIDENCE_INJECTION_FLAGS]
+    if not high_flags:
+        return cleaned, [], 0
+
+    lines = cleaned.split("\n")
+    out_lines: list[str] = []
+    triggered: set[str] = set()
+    redacted_count = 0
+
+    for line in lines:
+        if not line.strip():
+            out_lines.append(line)
+            continue
+        # Check sentence-by-sentence inside prose lines so neighboring facts survive
+        if line.lstrip().startswith("|"):
+            lscan = scan_text_for_injections(line)
+            lflags = [f for f in lscan.flags if f in HIGH_CONFIDENCE_INJECTION_FLAGS]
+            if lflags:
+                triggered.update(lflags)
+                redacted_count += 1
+                out_lines.append(f"| [REDACTED: prompt injection ({','.join(sorted(lflags))})] |")
+            else:
+                out_lines.append(line)
+            continue
+
+        segs = _SPAN_SPLIT_RE.split(line)
+        kept_segs: list[str] = []
+        for seg in segs:
+            s = seg.strip()
+            if not s:
+                continue
+            sscan = scan_text_for_injections(s)
+            sflags = [f for f in sscan.flags if f in HIGH_CONFIDENCE_INJECTION_FLAGS]
+            if sflags:
+                triggered.update(sflags)
+                redacted_count += 1
+                kept_segs.append(f"[REDACTED: suspected prompt injection ({','.join(sorted(sflags))})]")
+            else:
+                kept_segs.append(s)
+        out_lines.append(" ".join(kept_segs))
+
+    # Fallback: if an attack spanned across sentence punctuation (caught only on whole text),
+    # mask the exact matched excerpt spans so raw attacker instructions never leak verbatim.
+    if redacted_count == 0 and high_flags:
+        sanitized = cleaned
+        for name, _weight, pattern in _INJECTION_RULES:
+            if name not in HIGH_CONFIDENCE_INJECTION_FLAGS:
+                continue
+            if pattern.search(sanitized):
+                sanitized, n = pattern.subn(f"[REDACTED: suspected prompt injection ({name})]", sanitized)
+                if n > 0:
+                    triggered.add(name)
+                    redacted_count += n
+        return sanitized, sorted(triggered or high_flags), redacted_count
+
+    return "\n".join(out_lines), sorted(triggered), redacted_count
+
+
 def neutralize_injection_text(text: str) -> str:
     """Remove zero-width obfuscation characters from untrusted text."""
     return _ZERO_WIDTH_RE.sub("", text)

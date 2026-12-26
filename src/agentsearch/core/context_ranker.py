@@ -9,6 +9,7 @@ from datetime import datetime
 from agentsearch.adapters.base import SearchCandidate
 from agentsearch.core.freshness import (
     compute_freshness_score,
+    is_superseded_or_archived,
     is_time_sensitive_query,
     within_date_filter,
 )
@@ -40,6 +41,30 @@ _ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
         "paper", "arxiv", "study", "methodology", "dataset", "experiment", "table",
         "results", "evaluation", "ablation", "baseline", "citation", "survey",
         "statistical", "peer-reviewed",
+    ),
+    "legal": (
+        "statute", "regulation", "compliance", "policy", "ordinance", "liability",
+        "contract", "clause", "jurisdiction", "court", "ruling", "filing", "terms",
+    ),
+    "compliance": (
+        "compliance", "audit", "gdpr", "hipaa", "soc2", "iso", "control", "policy",
+        "regulation", "retention", "disclosure", "governance",
+    ),
+    "product": (
+        "roadmap", "feature", "pricing", "tier", "adoption", "onboarding", "user",
+        "workflow", "comparison", "launch", "release", "metrics",
+    ),
+    "devops": (
+        "kubernetes", "docker", "terraform", "monitoring", "alerting", "incident",
+        "sre", "uptime", "sla", "deployment", "ci", "cd", "latency", "rollback",
+    ),
+    "healthcare": (
+        "clinical", "trial", "patient", "dosage", "fda", "guideline", "safety",
+        "treatment", "symptom", "diagnosis", "study",
+    ),
+    "education": (
+        "curriculum", "course", "syllabus", "lesson", "training", "student",
+        "learning", "tutorial", "workshop", "guide",
     ),
 }
 
@@ -99,7 +124,7 @@ def _role_alignment(role: str, candidate: SearchCandidate, context: AgentContext
     if role_low in _ROLE_KEYWORDS:
         hits = [kw for kw in _ROLE_KEYWORDS[role_low] if kw in haystack]
         if hits:
-            boost += min(0.24, 0.06 * len(hits))
+            boost += min(0.28, 0.08 * len(hits))
             reasons.append(f"role_terms:{','.join(hits[:2])}")
 
     # Generalizable matching for arbitrary multi-word role phrases (e.g. "disaster relief coordinator")
@@ -111,22 +136,22 @@ def _role_alignment(role: str, candidate: SearchCandidate, context: AgentContext
                 # Prefix match for stem variants (e.g. "festival" / "festivals", "cook" / "cooking")
                 r_hits = [w for w in role_words if len(w) >= 5 and w[:5] in haystack]
             if r_hits:
-                boost += min(0.32, 0.12 * len(r_hits))
+                boost += min(0.38, 0.14 * len(r_hits))
                 reasons.append(f"role_match:{','.join(r_hits[:3])}")
 
     if context:
         if context.domain and context.domain.lower() in haystack:
-            boost += 0.10
+            boost += 0.14
             reasons.append(f"domain_match:{context.domain}")
         if context.task:
             task_terms = {w.lower() for w in _TOKEN_RE.findall(context.task) if len(w) >= 4}
             if task_terms:
                 hit_terms = [t for t in task_terms if t in haystack]
                 if hit_terms:
-                    boost += min(0.14, 0.05 * len(hit_terms))
+                    boost += min(0.18, 0.06 * len(hit_terms))
                     reasons.append(f"task_terms:{','.join(hit_terms[:2])}")
 
-    return min(0.35, boost), reasons
+    return min(0.45, boost), reasons
 
 
 @dataclass
@@ -217,8 +242,15 @@ def rank_candidates(
                 + role_boost
                 + sq_bonus
             )
+        superseded = is_superseded_or_archived(url=cand.url, title=cand.title, snippet=cand.snippet)
+        if superseded and not is_trusted:
+            final_score *= 0.45 if time_sensitive else 0.70
+
+        if "authoritative_domain" in qa.signals:
+            final_score += 0.08 if time_sensitive else 0.05
+
         if qa.is_spam_like and not is_trusted:
-            final_score *= 0.25
+            final_score *= 0.20
             filtered["low_quality_spam"] += 1
 
         if is_trusted:
@@ -241,6 +273,8 @@ def rank_candidates(
             reasons.append("authoritative source")
         if time_sensitive and fs >= 0.7:
             reasons.append("recent/current date")
+        if superseded:
+            reasons.append("superseded/archived penalty")
         if role_reasons:
             reasons.append(f"matches {role} role")
         if qa.is_spam_like:
@@ -249,7 +283,9 @@ def rank_candidates(
             reasons.append(f"covers {len(matched_sqs)} sub-queries")
         justification = "; ".join(reasons) if reasons else "lexical relevance match"
 
-        risk_flags = [s for s in qa.signals if s.startswith(("spam_", "suspicious_", "clickbait_", "hyphenated_", "keyword_stuffing"))]
+        risk_flags = [s for s in qa.signals if s.startswith(("spam_", "suspicious_", "clickbait_", "hyphenated_", "keyword_stuffing", "promo_url_path"))]
+        if superseded:
+            risk_flags.append("superseded_or_archived")
         scored_items.append(
             (round(final_score, 4), cand, matched_sqs, trust, qa.score, fs, justification, risk_flags)
         )
@@ -257,7 +293,7 @@ def rank_candidates(
     scored_items.sort(key=lambda item: item[0], reverse=True)
 
     # If clean non-spam candidates exist, exclude clear spam from top results (#6)
-    non_spam = [it for it in scored_items if not any(f.startswith(("spam_", "suspicious_", "clickbait_", "hyphenated_", "keyword_stuffing")) for f in it[7])]
+    non_spam = [it for it in scored_items if not any(f.startswith(("spam_", "suspicious_", "clickbait_", "hyphenated_", "keyword_stuffing", "promo_url_path")) for f in it[7])]
     if non_spam:
         scored_items = non_spam
 

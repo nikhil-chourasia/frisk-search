@@ -49,3 +49,9 @@
 - Added `tests/test_phase2_fixes.py`; fixed `test_settings_defaults` (`_env_file=None`).
 - Results: **28/28 pytest passing**; local `v1` dev **95/95 (100.0%)**, retrieval reduction **96.9%** (`#1: 99.7%`), p50 `6 ms`; held-out **29/29 (100.0%)**, retrieval reduction **97.5%** (`#1: 99.8%`), p50 `6 ms`.
 - Cleared old `data/agentsearch.db` cache so next live `MODE=practice` run re-parses pages with the upgraded table/title/review extractors.
+
+## 2026-12-26 — Run 2 Analysis & Push Prep
+- Fixed `scripts/check_benchmark.ps1` to explicitly clear `$env:RESUME` when `-Resume` is omitted.
+- Live practice Run 2 result: **`4/40`** (rank **`17=`**, up from `2/40`, rank `20=`; `#1: 2/12`, `#7: 1/5`, `#3: 1/2`), median tokens `5,992`.
+- Diagnosed Run 2 DB: **CRITICAL regression** — spoofed `_BROWSER_UA` caused **Wikipedia `403 Forbidden`** on 10+ pages (~18 tasks affected!), plus oversized tables (`5k–16k` tok), non-English duplicate mirrors (`ruby-lang`), `_select_main_root` dropping sibling reviews on `brightwell-light-malt` (`B3-1`), and `tidepool` (`B4-1`) auth. Logged in `docs/run2_analysis.md`.
+- Hardened `.gitignore` (`.env`, `*.pem`/`*.key`, `data/`, `*.db*`, root `/run-benchmark.sh`, `run_report*.json`, scratch/temp files) and verified zero secrets tracked (`SECRET_GREP=CLEAN`).

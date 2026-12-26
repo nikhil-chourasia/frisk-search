@@ -24,7 +24,11 @@ $env:ENGINE_NAME = $EngineName
 if ($Name) { $env:NAME = $Name }
 if ($TeamName) { $env:TEAM_NAME = $TeamName }
 if ($Email) { $env:EMAIL = $Email }
-if ($Resume) { $env:RESUME = $Resume }
+if ($Resume) {
+    $env:RESUME = $Resume
+} else {
+    Remove-Item Env:RESUME -ErrorAction SilentlyContinue
+}
 
 & $bash "scripts/run-benchmark.sh"
 exit $LASTEXITCODE

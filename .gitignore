@@ -1,18 +1,27 @@
-# Secrets & local env
+# Secrets & local environment
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*secret*
+*credential*
 
-# Python / uv
+# Python / uv / test artifacts
 .venv/
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 dist/
 build/
+htmlcov/
+.coverage
 
-# Runtime data & SQLite DBs
+# Runtime data, caches, & SQLite DBs
 data/
 *.db
 *.db-wal
@@ -20,7 +29,18 @@ data/
 *.sqlite
 *.sqlite3
 
-# Eval run outputs (keep intentional snapshots if needed)
+# Local benchmark downloads, reports, and scratch files
+/run-benchmark.sh
+run_report*.json
+*_report.json
+benchmark_page.html
+benchmark_text.txt
+smoke_out.txt
+scratch_*.py
+*.tmp
+*.log
+
+# Eval run outputs (keep directory placeholder)
 eval/reports/*
 !eval/reports/.gitkeep
 
@@ -29,4 +49,3 @@ eval/reports/*
 .idea/
 .DS_Store
 Thumbs.db
-

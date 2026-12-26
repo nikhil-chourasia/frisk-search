@@ -20,3 +20,4 @@
 ## 2026-12-26 — Phase 1 Build
 - `P1-01`: Scaffolded `pyproject.toml`, `.gitignore`, `.env.example`, `README.md`, `docs/problem_statement.md`, `config.py`, `schemas.py`, `tests/test_schemas.py`; ran `uv sync --extra dev` (69 pkgs, Python 3.12.5). `test_schemas.py` passed (4/4).
 - `P1-02` & `P1-03`: Built `adapters/base.py`, `store/sqlite_store.py` (WAL + FTS5 BM25 + provenance log), `search_fixture.py`, `search_tavily.py` (credit cap + mockable httpx), `fetch_fixture.py`, `fetch_http.py` (scheme safety + byte cap), `embed_local.py` (offline Unicode word+char-ngram hashing embedder w/ optional fastembed).
+- `P1-04` & `P1-05`: Built `core/tokens.py` (tiktoken w/ offline deterministic fallback), `core/access_classifier.py` (7-state detector: `ok`, `paywalled`, `login_required`, `js_required`, `blocked`, `empty`, `error`), `core/injection_filter.py` (hidden DOM/comment/zero-width strip + injection rule scanner). All 12 tests passing.

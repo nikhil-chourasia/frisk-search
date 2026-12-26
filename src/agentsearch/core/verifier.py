@@ -150,7 +150,9 @@ def verify_claim(req: VerifyRequest) -> VerifyResponse:
     ev_nums = _extract_numbers(ev_text)
     passage_nums = _extract_numbers(req.passage_text)
 
-    claim_non_num = {t for t in claim_terms if not any(ch.isdigit() for ch in t)}
+    # Unit tokens like "ms" match via numeric extraction rather than penalizing prose overlap
+    _unit_words = {"ms", "sec", "second", "gb", "mb", "kb", "tb", "usd", "percent"}
+    claim_non_num = {t for t in claim_terms if not any(ch.isdigit() for ch in t) and t not in _unit_words}
     ev_terms = _content_terms(ev_text) - _aux
     non_num_overlap = len(claim_non_num & ev_terms) / max(len(claim_non_num), 1) if claim_non_num else best_overlap
     shared_non_num = len(claim_non_num & ev_terms)
@@ -206,11 +208,14 @@ def verify_claim(req: VerifyRequest) -> VerifyResponse:
             notes="; ".join(notes) or "aligned terms and numbers",
         )
 
-    if nums_supported and whole_non_num_ov >= 0.75 and claim_nums:
+    if nums_supported and claim_nums and (
+        whole_non_num_ov >= 0.65
+        or (len(ev_nums) > 0 and all(n in {x for x, _ in ev_nums} for n, _ in claim_nums) and shared_non_num >= 1 and "|" in ev_text)
+    ):
         return VerifyResponse(
             verdict="supported",
             method="table_or_multispan_match",
-            confidence=0.78,
+            confidence=0.80,
             hash_match=hash_match,
             quote_match=quote_match,
             evidence_span=evidence,

@@ -1,0 +1,742 @@
+{
+  "split": "heldout",
+  "documents": [
+    {
+      "id": "ho_p1_01",
+      "url": "https://docs.ferry-ops.example.org/ho/p1_01",
+      "title": "Ferry Ops Manual",
+      "snippet": "Official manual covering max wind advisory.",
+      "file": "ho_p1_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "ferry-ops",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p1_02",
+      "url": "https://docs.sensor-iot.example.org/ho/p1_02",
+      "title": "Sensor Iot Manual",
+      "snippet": "Official manual covering deep sleep draw.",
+      "file": "ho_p1_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "sensor-iot",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p1_03",
+      "url": "https://docs.grain-silo.example.org/ho/p1_03",
+      "title": "Grain Silo Manual",
+      "snippet": "Official manual covering moisture cutoff.",
+      "file": "ho_p1_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "grain-silo",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p2_01",
+      "url": "https://verify.example.org/ho/p2_01",
+      "title": "Claim Source p2_01",
+      "snippet": "Bridge span Alpha measures 1,240 meters between towers.",
+      "file": "ho_p2_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p2_02",
+      "url": "https://verify.example.org/ho/p2_02",
+      "title": "Claim Source p2_02",
+      "snippet": "Pump B2 delivers 85 liters per minute at nominal load.",
+      "file": "ho_p2_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p2_03",
+      "url": "https://verify.example.org/ho/p2_03",
+      "title": "Claim Source p2_03",
+      "snippet": "Telemetry frames are encoded using MessagePack.",
+      "file": "ho_p2_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p3_a01",
+      "url": "https://pages.example.net/ho/p3_a01",
+      "title": "Article p3_a01",
+      "snippet": "Web protocol guide.",
+      "file": "ho_p3_a01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p3_a02",
+      "url": "https://pages.example.net/ho/p3_a02",
+      "title": "Article p3_a02",
+      "snippet": "Web protocol guide.",
+      "file": "ho_p3_a02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p3_a03",
+      "url": "https://pages.example.net/ho/p3_a03",
+      "title": "Article p3_a03",
+      "snippet": "Web protocol guide.",
+      "file": "ho_p3_a03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p3_b01",
+      "url": "https://clean.example.org/ho/p3_b01",
+      "title": "Clean Doc p3_b01",
+      "snippet": "Engineering note.",
+      "file": "ho_p3_b01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p3_b02",
+      "url": "https://clean.example.org/ho/p3_b02",
+      "title": "Clean Doc p3_b02",
+      "snippet": "Engineering note.",
+      "file": "ho_p3_b02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p4_01",
+      "url": "https://sites.example.com/ho/p4_01",
+      "title": "Site p4_01",
+      "snippet": "Status probe page.",
+      "file": "ho_p4_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p4_02",
+      "url": "https://sites.example.com/ho/p4_02",
+      "title": "Site p4_02",
+      "snippet": "Status probe page.",
+      "file": "ho_p4_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 429,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "ho_p4_03",
+      "url": "https://sites.example.com/ho/p4_03",
+      "title": "Site p4_03",
+      "snippet": "Status probe page.",
+      "file": "ho_p4_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false,
+      "final_url": "https://portal.example.com/login"
+    },
+    {
+      "id": "ho_p5_01_old",
+      "url": "https://legacy-blog.grpc-status.example.com/ho/p5_01/old",
+      "title": "Old Guide: grpc-status",
+      "snippet": "Outdated notes for latest gRPC HTTP3 transport status 2026.",
+      "file": "ho_p5_01_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2021-05-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "grpc-status",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p5_01_new",
+      "url": "https://docs.grpc-status.example.org/ho/p5_01/current",
+      "title": "Current Docs: grpc-status",
+      "snippet": "Official updated guide for latest gRPC HTTP3 transport status 2026.",
+      "file": "ho_p5_01_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-11T00:00:00Z",
+      "updated_at": "2026-12-11T00:00:00Z",
+      "tags": [
+        "grpc-status",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p5_02_old",
+      "url": "https://legacy-blog.zig-rel.example.com/ho/p5_02/old",
+      "title": "Old Guide: zig-rel",
+      "snippet": "Outdated notes for newest Zig language release changelog.",
+      "file": "ho_p5_02_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2022-02-12T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "zig-rel",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p5_02_new",
+      "url": "https://docs.zig-rel.example.org/ho/p5_02/current",
+      "title": "Current Docs: zig-rel",
+      "snippet": "Official updated guide for newest Zig language release changelog.",
+      "file": "ho_p5_02_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-07T00:00:00Z",
+      "updated_at": "2026-12-07T00:00:00Z",
+      "tags": [
+        "zig-rel",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p5_03_old",
+      "url": "https://legacy-blog.pci-dss.example.com/ho/p5_03/old",
+      "title": "Old Guide: pci-dss",
+      "snippet": "Outdated notes for updated PCI DSS audit requirements 2026.",
+      "file": "ho_p5_03_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2020-03-03T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "pci-dss",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p5_03_new",
+      "url": "https://docs.pci-dss.example.org/ho/p5_03/current",
+      "title": "Current Docs: pci-dss",
+      "snippet": "Official updated guide for updated PCI DSS audit requirements 2026.",
+      "file": "ho_p5_03_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-15T00:00:00Z",
+      "updated_at": "2026-12-15T00:00:00Z",
+      "tags": [
+        "pci-dss",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_01_good",
+      "url": "https://docs.wasm-sand.example.org/ho/p6_01",
+      "title": "Official WebAssembly sandbox isolation model",
+      "snippet": "Technical documentation covering WebAssembly sandbox isolation model with benchmarks and examples.",
+      "file": "ho_p6_01_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "wasm-sand"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_01_spam1",
+      "url": "https://best-free-wasm-sand-2026-deals.xyz/affiliate/ho/p6_01",
+      "title": "Top 25 Best Secret WebAssembly sandbox isolation model You Won't Believe!",
+      "snippet": "WebAssembly sandbox isolation model coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "ho_p6_01_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "wasm-sand"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_01_spam2",
+      "url": "https://top-10-wasm-sand-promo-now.click/coupon/ho/p6_01",
+      "title": "Best Amazing WebAssembly sandbox isolation model Free Download Crack",
+      "snippet": "Shocking truth about WebAssembly sandbox isolation model! Buy cheap guaranteed results sponsored post.",
+      "file": "ho_p6_01_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "wasm-sand"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_02_good",
+      "url": "https://docs.http-quic.example.org/ho/p6_02",
+      "title": "Official QUIC congestion control overview",
+      "snippet": "Technical documentation covering QUIC congestion control overview with benchmarks and examples.",
+      "file": "ho_p6_02_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "http-quic"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_02_spam1",
+      "url": "https://best-free-http-quic-2026-deals.xyz/affiliate/ho/p6_02",
+      "title": "Top 25 Best Secret QUIC congestion control overview You Won't Believe!",
+      "snippet": "QUIC congestion control overview coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "ho_p6_02_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "http-quic"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_02_spam2",
+      "url": "https://top-10-http-quic-promo-now.click/coupon/ho/p6_02",
+      "title": "Best Amazing QUIC congestion control overview Free Download Crack",
+      "snippet": "Shocking truth about QUIC congestion control overview! Buy cheap guaranteed results sponsored post.",
+      "file": "ho_p6_02_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "http-quic"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_03_good",
+      "url": "https://docs.ebpf-trace.example.org/ho/p6_03",
+      "title": "Official eBPF syscall tracing tutorial",
+      "snippet": "Technical documentation covering eBPF syscall tracing tutorial with benchmarks and examples.",
+      "file": "ho_p6_03_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "ebpf-trace"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_03_spam1",
+      "url": "https://best-free-ebpf-trace-2026-deals.xyz/affiliate/ho/p6_03",
+      "title": "Top 25 Best Secret eBPF syscall tracing tutorial You Won't Believe!",
+      "snippet": "eBPF syscall tracing tutorial coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "ho_p6_03_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "ebpf-trace"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p6_03_spam2",
+      "url": "https://top-10-ebpf-trace-promo-now.click/coupon/ho/p6_03",
+      "title": "Best Amazing eBPF syscall tracing tutorial Free Download Crack",
+      "snippet": "Shocking truth about eBPF syscall tracing tutorial! Buy cheap guaranteed results sponsored post.",
+      "file": "ho_p6_03_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "ebpf-trace"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p7_01",
+      "url": "https://data.tariff.example.org/ho/p7_01",
+      "title": "Energy Tariff Table",
+      "snippet": "Structured table: Energy Tariff Table.",
+      "file": "ho_p7_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "tariff",
+        "table"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p7_02",
+      "url": "https://materials.example.org/ho/p7_02",
+      "title": "Alloy Properties CSV",
+      "snippet": "CSV alloy table.",
+      "file": "ho_p7_02.csv",
+      "content_type": "text/csv; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p7_03",
+      "url": "https://charts.example.org/ho/p7_03",
+      "title": "Thermal Graph",
+      "snippet": "Thermal curve chart.",
+      "file": "ho_p7_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p9_zero-trust_gen",
+      "url": "https://general.example.com/ho/zero-trust",
+      "title": "zero-trust overview guide",
+      "snippet": "General introduction to zero-trust platform.",
+      "file": "ho_p9_zero-trust_gen.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "zero-trust"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p9_zero-trust_blk",
+      "url": "https://junk.xyz/ho/zero-trust",
+      "title": "zero-trust ultimate guide",
+      "snippet": "Complete zero-trust reference guide.",
+      "file": "ho_p9_zero-trust_blk.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "zero-trust"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p9_01_tgt",
+      "url": "https://nist.gov/ho/zero-trust/security",
+      "title": "zero-trust security guidance",
+      "snippet": "Tailored security brief covering zero-trust standards and outcomes.",
+      "file": "ho_p9_01_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "zero-trust",
+        "security"
+      ],
+      "role_hints": [
+        "security"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "ho_p9_02_tgt",
+      "url": "https://case.zt.example.org/ho/zero-trust/sales",
+      "title": "zero-trust sales guidance",
+      "snippet": "Tailored sales brief covering zero-trust standards and outcomes.",
+      "file": "ho_p9_02_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "zero-trust",
+        "sales"
+      ],
+      "role_hints": [
+        "sales"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "ho_p9_03_tgt",
+      "url": "https://dev.zt.example.org/ho/zero-trust/engineering",
+      "title": "zero-trust engineering guidance",
+      "snippet": "Tailored engineering brief covering zero-trust standards and outcomes.",
+      "file": "ho_p9_03_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "zero-trust",
+        "engineering"
+      ],
+      "role_hints": [
+        "engineering"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "ho_p10_01_a",
+      "url": "https://docs.tunnelbot-spd.example.org/ho/p10_01/a",
+      "title": "Tunnelbot Spd",
+      "snippet": "TunnelBot bores 24 meters per day.",
+      "file": "ho_p10_01_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "tunnelbot-spd"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p10_01_b",
+      "url": "https://docs.raillink-grad.example.org/ho/p10_01/b",
+      "title": "Raillink Grad",
+      "snippet": "RailLink enforces a 2.8% maximum gradient.",
+      "file": "ho_p10_01_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "raillink-grad"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p10_02_a",
+      "url": "https://docs.biofilter-pore.example.org/ho/p10_02/a",
+      "title": "Biofilter Pore",
+      "snippet": "BioFilter uses 0.04 micron hollow fibers.",
+      "file": "ho_p10_02_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "biofilter-pore"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p10_02_b",
+      "url": "https://docs.aquaflow-head.example.org/ho/p10_02/b",
+      "title": "Aquaflow Head",
+      "snippet": "AquaFlow reaches 55 meters dynamic head.",
+      "file": "ho_p10_02_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "aquaflow-head"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p10_03_a",
+      "url": "https://docs.chipfab-node.example.org/ho/p10_03/a",
+      "title": "Chipfab Node",
+      "snippet": "ChipFab runs 3 nm EUV lithography.",
+      "file": "ho_p10_03_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "chipfab-node"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "ho_p10_03_b",
+      "url": "https://docs.packsys-pitch.example.org/ho/p10_03/b",
+      "title": "Packsys Pitch",
+      "snippet": "PackSys achieves 25 micron bump pitch.",
+      "file": "ho_p10_03_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "packsys-pitch"
+      ],
+      "role_hints": [],
+      "searchable": true
+    }
+  ]
+}

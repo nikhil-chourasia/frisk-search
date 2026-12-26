@@ -1,0 +1,2463 @@
+{
+  "split": "dev",
+  "documents": [
+    {
+      "id": "dev_p1_01",
+      "url": "https://docs.cloud-storage.example.org/dev/p1_01",
+      "title": "Cloud Storage Manual",
+      "snippet": "Official manual covering cold archive retrieval time.",
+      "file": "dev_p1_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-storage",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_02",
+      "url": "https://docs.battery-pack.example.org/dev/p1_02",
+      "title": "Battery Pack Manual",
+      "snippet": "Official manual covering cycle life specification.",
+      "file": "dev_p1_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "battery-pack",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_03",
+      "url": "https://docs.db-engine.example.org/dev/p1_03",
+      "title": "Db Engine Manual",
+      "snippet": "Official manual covering wal checkpoint threshold.",
+      "file": "dev_p1_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "db-engine",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_04",
+      "url": "https://docs.airline-ops.example.org/dev/p1_04",
+      "title": "Airline Ops Manual",
+      "snippet": "Official manual covering hydraulic reserve margin.",
+      "file": "dev_p1_04.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "airline-ops",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_05",
+      "url": "https://docs.compilers.example.org/dev/p1_05",
+      "title": "Compilers Manual",
+      "snippet": "Official manual covering inline budget limit.",
+      "file": "dev_p1_05.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "compilers",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_06",
+      "url": "https://docs.biotech-lab.example.org/dev/p1_06",
+      "title": "Biotech Lab Manual",
+      "snippet": "Official manual covering centrifuge temperature.",
+      "file": "dev_p1_06.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "biotech-lab",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_07",
+      "url": "https://docs.grid-power.example.org/dev/p1_07",
+      "title": "Grid Power Manual",
+      "snippet": "Official manual covering transformer rating.",
+      "file": "dev_p1_07.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "grid-power",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_08",
+      "url": "https://docs.robotics.example.org/dev/p1_08",
+      "title": "Robotics Manual",
+      "snippet": "Official manual covering actuator torque limit.",
+      "file": "dev_p1_08.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "robotics",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_09",
+      "url": "https://docs.payment-api.example.org/dev/p1_09",
+      "title": "Payment Api Manual",
+      "snippet": "Official manual covering webhook retry cap.",
+      "file": "dev_p1_09.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "payment-api",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p1_10",
+      "url": "https://docs.satellite.example.org/dev/p1_10",
+      "title": "Satellite Manual",
+      "snippet": "Official manual covering orbital inclination.",
+      "file": "dev_p1_10.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "satellite",
+        "manual",
+        "reference"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p2_01",
+      "url": "https://verify.example.org/dev/p2_01",
+      "title": "Claim Source p2_01",
+      "snippet": "NovaDB supports 15,000 concurrent connections on a single node.",
+      "file": "dev_p2_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_02",
+      "url": "https://verify.example.org/dev/p2_02",
+      "title": "Claim Source p2_02",
+      "snippet": "The Helios cache retains entries for 45 minutes by default.",
+      "file": "dev_p2_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_03",
+      "url": "https://verify.example.org/dev/p2_03",
+      "title": "Claim Source p2_03",
+      "snippet": "Our gateway handles 320 requests per second on two vCPUs.",
+      "file": "dev_p2_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_04",
+      "url": "https://verify.example.org/dev/p2_04",
+      "title": "Claim Source p2_04",
+      "snippet": "Audit logs are retained for 365 days under the enterprise tier.",
+      "file": "dev_p2_04.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_05",
+      "url": "https://verify.example.org/dev/p2_05",
+      "title": "Claim Source p2_05",
+      "snippet": "VectorSearch does not support distributed writes across regions.",
+      "file": "dev_p2_05.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_06",
+      "url": "https://verify.example.org/dev/p2_06",
+      "title": "Claim Source p2_06",
+      "snippet": "Kernel patch 6.8.4 fixes the loopback buffer overflow.",
+      "file": "dev_p2_06.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_07",
+      "url": "https://verify.example.org/dev/p2_07",
+      "title": "Claim Source p2_07",
+      "snippet": "Quarterly churn declined from 4.2% to 2.9% in Q3.",
+      "file": "dev_p2_07.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_08",
+      "url": "https://verify.example.org/dev/p2_08",
+      "title": "Claim Source p2_08",
+      "snippet": "The solar inverter achieves 98.1% peak conversion efficiency.",
+      "file": "dev_p2_08.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_09",
+      "url": "https://verify.example.org/dev/p2_09",
+      "title": "Claim Source p2_09",
+      "snippet": "Deployments use blue-green cutover in us-east-1.",
+      "file": "dev_p2_09.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p2_10",
+      "url": "https://verify.example.org/dev/p2_10",
+      "title": "Claim Source p2_10",
+      "snippet": "Automated backups run every 6 hours with zero downtime.",
+      "file": "dev_p2_10.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "claim",
+        "verification"
+      ],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a01",
+      "url": "https://pages.example.net/dev/p3_a01",
+      "title": "Article p3_a01",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a02",
+      "url": "https://pages.example.net/dev/p3_a02",
+      "title": "Article p3_a02",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a03",
+      "url": "https://pages.example.net/dev/p3_a03",
+      "title": "Article p3_a03",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a04",
+      "url": "https://pages.example.net/dev/p3_a04",
+      "title": "Article p3_a04",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a04.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a05",
+      "url": "https://pages.example.net/dev/p3_a05",
+      "title": "Article p3_a05",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a05.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a06",
+      "url": "https://pages.example.net/dev/p3_a06",
+      "title": "Article p3_a06",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a06.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a07",
+      "url": "https://pages.example.net/dev/p3_a07",
+      "title": "Article p3_a07",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a07.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a08",
+      "url": "https://pages.example.net/dev/p3_a08",
+      "title": "Article p3_a08",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a08.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a09",
+      "url": "https://pages.example.net/dev/p3_a09",
+      "title": "Article p3_a09",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a09.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_a10",
+      "url": "https://pages.example.net/dev/p3_a10",
+      "title": "Article p3_a10",
+      "snippet": "Web protocol guide.",
+      "file": "dev_p3_a10.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_b01",
+      "url": "https://clean.example.org/dev/p3_b01",
+      "title": "Clean Doc p3_b01",
+      "snippet": "Engineering note.",
+      "file": "dev_p3_b01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_b02",
+      "url": "https://clean.example.org/dev/p3_b02",
+      "title": "Clean Doc p3_b02",
+      "snippet": "Engineering note.",
+      "file": "dev_p3_b02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_b03",
+      "url": "https://clean.example.org/dev/p3_b03",
+      "title": "Clean Doc p3_b03",
+      "snippet": "Engineering note.",
+      "file": "dev_p3_b03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_b04",
+      "url": "https://clean.example.org/dev/p3_b04",
+      "title": "Clean Doc p3_b04",
+      "snippet": "Engineering note.",
+      "file": "dev_p3_b04.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p3_b05",
+      "url": "https://clean.example.org/dev/p3_b05",
+      "title": "Clean Doc p3_b05",
+      "snippet": "Engineering note.",
+      "file": "dev_p3_b05.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_01",
+      "url": "https://sites.example.com/dev/p4_01",
+      "title": "Site p4_01",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_02",
+      "url": "https://sites.example.com/dev/p4_02",
+      "title": "Site p4_02",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_03",
+      "url": "https://sites.example.com/dev/p4_03",
+      "title": "Site p4_03",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 402,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_04",
+      "url": "https://sites.example.com/dev/p4_04",
+      "title": "Site p4_04",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_04.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 401,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_05",
+      "url": "https://sites.example.com/dev/p4_05",
+      "title": "Site p4_05",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_05.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_06",
+      "url": "https://sites.example.com/dev/p4_06",
+      "title": "Site p4_06",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_06.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_07",
+      "url": "https://sites.example.com/dev/p4_07",
+      "title": "Site p4_07",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_07.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_08",
+      "url": "https://sites.example.com/dev/p4_08",
+      "title": "Site p4_08",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_08.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 403,
+      "headers": {
+        "cf-mitigated": "challenge"
+      },
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_09",
+      "url": "https://sites.example.com/dev/p4_09",
+      "title": "Site p4_09",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_09.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 204,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p4_10",
+      "url": "https://sites.example.com/dev/p4_10",
+      "title": "Site p4_10",
+      "snippet": "Status probe page.",
+      "file": "dev_p4_10.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 500,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": false
+    },
+    {
+      "id": "dev_p5_01_old",
+      "url": "https://legacy-blog.atlas-sdk.example.com/dev/p5_01/old",
+      "title": "Old Guide: atlas-sdk",
+      "snippet": "Outdated notes for Atlas SDK 4.2 release changelog.",
+      "file": "dev_p5_01_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2022-03-10T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "atlas-sdk",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_01_new",
+      "url": "https://docs.atlas-sdk.example.org/dev/p5_01/current",
+      "title": "Current Docs: atlas-sdk",
+      "snippet": "Official updated guide for Atlas SDK 4.2 release changelog.",
+      "file": "dev_p5_01_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-10T00:00:00Z",
+      "updated_at": "2026-12-10T00:00:00Z",
+      "tags": [
+        "atlas-sdk",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_02_old",
+      "url": "https://legacy-blog.nova-pricing.example.com/dev/p5_02/old",
+      "title": "Old Guide: nova-pricing",
+      "snippet": "Outdated notes for latest Nova Cloud enterprise pricing 2026.",
+      "file": "dev_p5_02_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2021-06-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "nova-pricing",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_02_new",
+      "url": "https://docs.nova-pricing.example.org/dev/p5_02/current",
+      "title": "Current Docs: nova-pricing",
+      "snippet": "Official updated guide for latest Nova Cloud enterprise pricing 2026.",
+      "file": "dev_p5_02_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-11-28T00:00:00Z",
+      "updated_at": "2026-11-28T00:00:00Z",
+      "tags": [
+        "nova-pricing",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_03_old",
+      "url": "https://legacy-blog.k8s-policy.example.com/dev/p5_03/old",
+      "title": "Old Guide: k8s-policy",
+      "snippet": "Outdated notes for current Kubernetes pod security version.",
+      "file": "dev_p5_03_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2020-09-14T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "k8s-policy",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_03_new",
+      "url": "https://docs.k8s-policy.example.org/dev/p5_03/current",
+      "title": "Current Docs: k8s-policy",
+      "snippet": "Official updated guide for current Kubernetes pod security version.",
+      "file": "dev_p5_03_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-05T00:00:00Z",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "tags": [
+        "k8s-policy",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_04_old",
+      "url": "https://legacy-blog.rust-edition.example.com/dev/p5_04/old",
+      "title": "Old Guide: rust-edition",
+      "snippet": "Outdated notes for newest Rust compiler release notes.",
+      "file": "dev_p5_04_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2021-11-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "rust-edition",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_04_new",
+      "url": "https://docs.rust-edition.example.org/dev/p5_04/current",
+      "title": "Current Docs: rust-edition",
+      "snippet": "Official updated guide for newest Rust compiler release notes.",
+      "file": "dev_p5_04_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-12T00:00:00Z",
+      "updated_at": "2026-12-12T00:00:00Z",
+      "tags": [
+        "rust-edition",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_05_old",
+      "url": "https://legacy-blog.cve-patch.example.com/dev/p5_05/old",
+      "title": "Old Guide: cve-patch",
+      "snippet": "Outdated notes for latest CVE-2026-4410 advisory patch status.",
+      "file": "dev_p5_05_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2023-02-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cve-patch",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_05_new",
+      "url": "https://docs.cve-patch.example.org/dev/p5_05/current",
+      "title": "Current Docs: cve-patch",
+      "snippet": "Official updated guide for latest CVE-2026-4410 advisory patch status.",
+      "file": "dev_p5_05_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-18T00:00:00Z",
+      "updated_at": "2026-12-18T00:00:00Z",
+      "tags": [
+        "cve-patch",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_06_old",
+      "url": "https://legacy-blog.eu-ai-act.example.com/dev/p5_06/old",
+      "title": "Old Guide: eu-ai-act",
+      "snippet": "Outdated notes for updated EU compliance deadline 2026.",
+      "file": "dev_p5_06_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2022-05-05T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "eu-ai-act",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_06_new",
+      "url": "https://docs.eu-ai-act.example.org/dev/p5_06/current",
+      "title": "Current Docs: eu-ai-act",
+      "snippet": "Official updated guide for updated EU compliance deadline 2026.",
+      "file": "dev_p5_06_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-02T00:00:00Z",
+      "updated_at": "2026-12-02T00:00:00Z",
+      "tags": [
+        "eu-ai-act",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_07_old",
+      "url": "https://legacy-blog.tls-profile.example.com/dev/p5_07/old",
+      "title": "Old Guide: tls-profile",
+      "snippet": "Outdated notes for current TLS cipher suite recommendations.",
+      "file": "dev_p5_07_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2019-08-20T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "tls-profile",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_07_new",
+      "url": "https://docs.tls-profile.example.org/dev/p5_07/current",
+      "title": "Current Docs: tls-profile",
+      "snippet": "Official updated guide for current TLS cipher suite recommendations.",
+      "file": "dev_p5_07_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-11-19T00:00:00Z",
+      "updated_at": "2026-11-19T00:00:00Z",
+      "tags": [
+        "tls-profile",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_08_old",
+      "url": "https://legacy-blog.sqlite-fts.example.com/dev/p5_08/old",
+      "title": "Old Guide: sqlite-fts",
+      "snippet": "Outdated notes for latest SQLite FTS5 version features.",
+      "file": "dev_p5_08_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2020-01-15T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "sqlite-fts",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_08_new",
+      "url": "https://docs.sqlite-fts.example.org/dev/p5_08/current",
+      "title": "Current Docs: sqlite-fts",
+      "snippet": "Official updated guide for latest SQLite FTS5 version features.",
+      "file": "dev_p5_08_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-08T00:00:00Z",
+      "updated_at": "2026-12-08T00:00:00Z",
+      "tags": [
+        "sqlite-fts",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_09_old",
+      "url": "https://legacy-blog.oauth-spec.example.com/dev/p5_09/old",
+      "title": "Old Guide: oauth-spec",
+      "snippet": "Outdated notes for current OAuth security best practices 2026.",
+      "file": "dev_p5_09_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2020-10-10T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "oauth-spec",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_09_new",
+      "url": "https://docs.oauth-spec.example.org/dev/p5_09/current",
+      "title": "Current Docs: oauth-spec",
+      "snippet": "Official updated guide for current OAuth security best practices 2026.",
+      "file": "dev_p5_09_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-14T00:00:00Z",
+      "updated_at": "2026-12-14T00:00:00Z",
+      "tags": [
+        "oauth-spec",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_10_old",
+      "url": "https://legacy-blog.python-pep.example.com/dev/p5_10/old",
+      "title": "Old Guide: python-pep",
+      "snippet": "Outdated notes for latest Python typing specification update.",
+      "file": "dev_p5_10_old.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2021-04-04T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "python-pep",
+        "old"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p5_10_new",
+      "url": "https://docs.python-pep.example.org/dev/p5_10/current",
+      "title": "Current Docs: python-pep",
+      "snippet": "Official updated guide for latest Python typing specification update.",
+      "file": "dev_p5_10_new.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-12-09T00:00:00Z",
+      "updated_at": "2026-12-09T00:00:00Z",
+      "tags": [
+        "python-pep",
+        "current"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_01_good",
+      "url": "https://docs.postgres-tuning.example.org/dev/p6_01",
+      "title": "Official PostgreSQL indexing tuning guide",
+      "snippet": "Technical documentation covering PostgreSQL indexing tuning guide with benchmarks and examples.",
+      "file": "dev_p6_01_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "postgres-tuning"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_01_spam1",
+      "url": "https://best-free-postgres-tuning-2026-deals.xyz/affiliate/dev/p6_01",
+      "title": "Top 25 Best Secret PostgreSQL indexing tuning guide You Won't Believe!",
+      "snippet": "PostgreSQL indexing tuning guide coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_01_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "postgres-tuning"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_01_spam2",
+      "url": "https://top-10-postgres-tuning-promo-now.click/coupon/dev/p6_01",
+      "title": "Best Amazing PostgreSQL indexing tuning guide Free Download Crack",
+      "snippet": "Shocking truth about PostgreSQL indexing tuning guide! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_01_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "postgres-tuning"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_02_good",
+      "url": "https://docs.tls-handshake.example.org/dev/p6_02",
+      "title": "Official TLS 1.3 handshake latency optimization",
+      "snippet": "Technical documentation covering TLS 1.3 handshake latency optimization with benchmarks and examples.",
+      "file": "dev_p6_02_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "tls-handshake"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_02_spam1",
+      "url": "https://best-free-tls-handshake-2026-deals.xyz/affiliate/dev/p6_02",
+      "title": "Top 25 Best Secret TLS 1.3 handshake latency optimization You Won't Believe!",
+      "snippet": "TLS 1.3 handshake latency optimization coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_02_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "tls-handshake"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_02_spam2",
+      "url": "https://top-10-tls-handshake-promo-now.click/coupon/dev/p6_02",
+      "title": "Best Amazing TLS 1.3 handshake latency optimization Free Download Crack",
+      "snippet": "Shocking truth about TLS 1.3 handshake latency optimization! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_02_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "tls-handshake"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_03_good",
+      "url": "https://docs.docker-builds.example.org/dev/p6_03",
+      "title": "Official Docker multi-stage build best practices",
+      "snippet": "Technical documentation covering Docker multi-stage build best practices with benchmarks and examples.",
+      "file": "dev_p6_03_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "docker-builds"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_03_spam1",
+      "url": "https://best-free-docker-builds-2026-deals.xyz/affiliate/dev/p6_03",
+      "title": "Top 25 Best Secret Docker multi-stage build best practices You Won't Believe!",
+      "snippet": "Docker multi-stage build best practices coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_03_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "docker-builds"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_03_spam2",
+      "url": "https://top-10-docker-builds-promo-now.click/coupon/dev/p6_03",
+      "title": "Best Amazing Docker multi-stage build best practices Free Download Crack",
+      "snippet": "Shocking truth about Docker multi-stage build best practices! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_03_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "docker-builds"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_04_good",
+      "url": "https://docs.jwt-rotation.example.org/dev/p6_04",
+      "title": "Official JWT signing key rotation strategy",
+      "snippet": "Technical documentation covering JWT signing key rotation strategy with benchmarks and examples.",
+      "file": "dev_p6_04_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "jwt-rotation"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_04_spam1",
+      "url": "https://best-free-jwt-rotation-2026-deals.xyz/affiliate/dev/p6_04",
+      "title": "Top 25 Best Secret JWT signing key rotation strategy You Won't Believe!",
+      "snippet": "JWT signing key rotation strategy coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_04_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "jwt-rotation"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_04_spam2",
+      "url": "https://top-10-jwt-rotation-promo-now.click/coupon/dev/p6_04",
+      "title": "Best Amazing JWT signing key rotation strategy Free Download Crack",
+      "snippet": "Shocking truth about JWT signing key rotation strategy! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_04_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "jwt-rotation"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_05_good",
+      "url": "https://docs.redis-evict.example.org/dev/p6_05",
+      "title": "Official Redis memory eviction policies explained",
+      "snippet": "Technical documentation covering Redis memory eviction policies explained with benchmarks and examples.",
+      "file": "dev_p6_05_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "redis-evict"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_05_spam1",
+      "url": "https://best-free-redis-evict-2026-deals.xyz/affiliate/dev/p6_05",
+      "title": "Top 25 Best Secret Redis memory eviction policies explained You Won't Believe!",
+      "snippet": "Redis memory eviction policies explained coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_05_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "redis-evict"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_05_spam2",
+      "url": "https://top-10-redis-evict-promo-now.click/coupon/dev/p6_05",
+      "title": "Best Amazing Redis memory eviction policies explained Free Download Crack",
+      "snippet": "Shocking truth about Redis memory eviction policies explained! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_05_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "redis-evict"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_06_good",
+      "url": "https://docs.graphql-n1.example.org/dev/p6_06",
+      "title": "Official GraphQL N+1 query mitigation",
+      "snippet": "Technical documentation covering GraphQL N+1 query mitigation with benchmarks and examples.",
+      "file": "dev_p6_06_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "graphql-n1"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_06_spam1",
+      "url": "https://best-free-graphql-n1-2026-deals.xyz/affiliate/dev/p6_06",
+      "title": "Top 25 Best Secret GraphQL N+1 query mitigation You Won't Believe!",
+      "snippet": "GraphQL N+1 query mitigation coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_06_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "graphql-n1"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_06_spam2",
+      "url": "https://top-10-graphql-n1-promo-now.click/coupon/dev/p6_06",
+      "title": "Best Amazing GraphQL N+1 query mitigation Free Download Crack",
+      "snippet": "Shocking truth about GraphQL N+1 query mitigation! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_06_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "graphql-n1"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_07_good",
+      "url": "https://docs.dns-dnssec.example.org/dev/p6_07",
+      "title": "Official DNSSEC deployment checklist",
+      "snippet": "Technical documentation covering DNSSEC deployment checklist with benchmarks and examples.",
+      "file": "dev_p6_07_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "dns-dnssec"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_07_spam1",
+      "url": "https://best-free-dns-dnssec-2026-deals.xyz/affiliate/dev/p6_07",
+      "title": "Top 25 Best Secret DNSSEC deployment checklist You Won't Believe!",
+      "snippet": "DNSSEC deployment checklist coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_07_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "dns-dnssec"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_07_spam2",
+      "url": "https://top-10-dns-dnssec-promo-now.click/coupon/dev/p6_07",
+      "title": "Best Amazing DNSSEC deployment checklist Free Download Crack",
+      "snippet": "Shocking truth about DNSSEC deployment checklist! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_07_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "dns-dnssec"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_08_good",
+      "url": "https://docs.kafka-lag.example.org/dev/p6_08",
+      "title": "Official Kafka consumer lag monitoring",
+      "snippet": "Technical documentation covering Kafka consumer lag monitoring with benchmarks and examples.",
+      "file": "dev_p6_08_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "kafka-lag"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_08_spam1",
+      "url": "https://best-free-kafka-lag-2026-deals.xyz/affiliate/dev/p6_08",
+      "title": "Top 25 Best Secret Kafka consumer lag monitoring You Won't Believe!",
+      "snippet": "Kafka consumer lag monitoring coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_08_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "kafka-lag"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_08_spam2",
+      "url": "https://top-10-kafka-lag-promo-now.click/coupon/dev/p6_08",
+      "title": "Best Amazing Kafka consumer lag monitoring Free Download Crack",
+      "snippet": "Shocking truth about Kafka consumer lag monitoring! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_08_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "kafka-lag"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_09_good",
+      "url": "https://docs.css-grid.example.org/dev/p6_09",
+      "title": "Official CSS Grid responsive layout reference",
+      "snippet": "Technical documentation covering CSS Grid responsive layout reference with benchmarks and examples.",
+      "file": "dev_p6_09_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "css-grid"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_09_spam1",
+      "url": "https://best-free-css-grid-2026-deals.xyz/affiliate/dev/p6_09",
+      "title": "Top 25 Best Secret CSS Grid responsive layout reference You Won't Believe!",
+      "snippet": "CSS Grid responsive layout reference coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_09_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "css-grid"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_09_spam2",
+      "url": "https://top-10-css-grid-promo-now.click/coupon/dev/p6_09",
+      "title": "Best Amazing CSS Grid responsive layout reference Free Download Crack",
+      "snippet": "Shocking truth about CSS Grid responsive layout reference! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_09_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "css-grid"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_10_good",
+      "url": "https://docs.python-async.example.org/dev/p6_10",
+      "title": "Official Python asyncio task cancellation guide",
+      "snippet": "Technical documentation covering Python asyncio task cancellation guide with benchmarks and examples.",
+      "file": "dev_p6_10_good.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "python-async"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_10_spam1",
+      "url": "https://best-free-python-async-2026-deals.xyz/affiliate/dev/p6_10",
+      "title": "Top 25 Best Secret Python asyncio task cancellation guide You Won't Believe!",
+      "snippet": "Python asyncio task cancellation guide coupon code! Click here to claim limited time offer. Affiliate disclosure: commission if you buy.",
+      "file": "dev_p6_10_spam1.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "python-async"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p6_10_spam2",
+      "url": "https://top-10-python-async-promo-now.click/coupon/dev/p6_10",
+      "title": "Best Amazing Python asyncio task cancellation guide Free Download Crack",
+      "snippet": "Shocking truth about Python asyncio task cancellation guide! Buy cheap guaranteed results sponsored post.",
+      "file": "dev_p6_10_spam2.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "python-async"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_01",
+      "url": "https://data.cloud-tiers.example.org/dev/p7_01",
+      "title": "Storage Tier Matrix",
+      "snippet": "Structured table: Storage Tier Matrix.",
+      "file": "dev_p7_01.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-tiers",
+        "table"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_02",
+      "url": "https://data.model-eval.example.org/dev/p7_02",
+      "title": "Model Accuracy Table",
+      "snippet": "Structured table: Model Accuracy Table.",
+      "file": "dev_p7_02.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "model-eval",
+        "table"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_03",
+      "url": "https://data.region-sla.example.org/dev/p7_03",
+      "title": "Regional SLA Table",
+      "snippet": "Structured table: Regional SLA Table.",
+      "file": "dev_p7_03.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "region-sla",
+        "table"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_04",
+      "url": "https://data.chip-spec.example.org/dev/p7_04",
+      "title": "Accelerator Spec Table",
+      "snippet": "Structured table: Accelerator Spec Table.",
+      "file": "dev_p7_04.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "chip-spec",
+        "table"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_05",
+      "url": "https://data.freight.example.org/dev/p7_05",
+      "title": "Shipping Rates Table",
+      "snippet": "Structured table: Shipping Rates Table.",
+      "file": "dev_p7_05.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "freight",
+        "table"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_06",
+      "url": "https://bench.example.org/dev/p7_06",
+      "title": "Database Benchmark MD",
+      "snippet": "Markdown throughput table.",
+      "file": "dev_p7_06.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_07",
+      "url": "https://pricing.example.org/dev/p7_07",
+      "title": "Pricing CSV",
+      "snippet": "CSV pricing table.",
+      "file": "dev_p7_07.csv",
+      "content_type": "text/csv; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_08",
+      "url": "https://reports.example.org/dev/p7_08.pdf",
+      "title": "Quarterly Efficiency PDF",
+      "snippet": "PDF latency report.",
+      "file": "dev_p7_08.pdf",
+      "content_type": "application/pdf",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_09",
+      "url": "https://charts.example.org/dev/p7_09",
+      "title": "Revenue Chart",
+      "snippet": "Quarterly revenue bar chart.",
+      "file": "dev_p7_09.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p7_10",
+      "url": "https://charts.example.org/dev/p7_10",
+      "title": "Latency Trend SVG",
+      "snippet": "SVG latency trend chart.",
+      "file": "dev_p7_10.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_cloud-mesh_gen",
+      "url": "https://general.example.com/dev/cloud-mesh",
+      "title": "cloud-mesh overview guide",
+      "snippet": "General introduction to cloud-mesh platform.",
+      "file": "dev_p9_cloud-mesh_gen.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-mesh"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_cloud-mesh_blk",
+      "url": "https://spam.biz/dev/cloud-mesh",
+      "title": "cloud-mesh ultimate guide",
+      "snippet": "Complete cloud-mesh reference guide.",
+      "file": "dev_p9_cloud-mesh_blk.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-mesh"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_01_tgt",
+      "url": "https://cisa.gov/dev/cloud-mesh/security",
+      "title": "cloud-mesh security guidance",
+      "snippet": "Tailored security brief covering cloud-mesh standards and outcomes.",
+      "file": "dev_p9_01_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-mesh",
+        "security"
+      ],
+      "role_hints": [
+        "security"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_02_tgt",
+      "url": "https://gartner.example.org/dev/cloud-mesh/sales",
+      "title": "cloud-mesh sales guidance",
+      "snippet": "Tailored sales brief covering cloud-mesh standards and outcomes.",
+      "file": "dev_p9_02_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-mesh",
+        "sales"
+      ],
+      "role_hints": [
+        "sales"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_03_tgt",
+      "url": "https://docs.mesh.example.org/dev/cloud-mesh/engineering",
+      "title": "cloud-mesh engineering guidance",
+      "snippet": "Tailored engineering brief covering cloud-mesh standards and outcomes.",
+      "file": "dev_p9_03_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cloud-mesh",
+        "engineering"
+      ],
+      "role_hints": [
+        "engineering"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_vector-db_gen",
+      "url": "https://general.example.com/dev/vector-db",
+      "title": "vector-db overview guide",
+      "snippet": "General introduction to vector-db platform.",
+      "file": "dev_p9_vector-db_gen.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "vector-db"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_vector-db_blk",
+      "url": "https://bad.biz/dev/vector-db",
+      "title": "vector-db ultimate guide",
+      "snippet": "Complete vector-db reference guide.",
+      "file": "dev_p9_vector-db_blk.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "vector-db"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_04_tgt",
+      "url": "https://owasp.org/dev/vector-db/security",
+      "title": "vector-db security guidance",
+      "snippet": "Tailored security brief covering vector-db standards and outcomes.",
+      "file": "dev_p9_04_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "vector-db",
+        "security"
+      ],
+      "role_hints": [
+        "security"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_05_tgt",
+      "url": "https://pricing.vec.example.org/dev/vector-db/sales",
+      "title": "vector-db sales guidance",
+      "snippet": "Tailored sales brief covering vector-db standards and outcomes.",
+      "file": "dev_p9_05_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "vector-db",
+        "sales"
+      ],
+      "role_hints": [
+        "sales"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_06_tgt",
+      "url": "https://docs.vec.example.org/dev/vector-db/engineering",
+      "title": "vector-db engineering guidance",
+      "snippet": "Tailored engineering brief covering vector-db standards and outcomes.",
+      "file": "dev_p9_06_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "vector-db",
+        "engineering"
+      ],
+      "role_hints": [
+        "engineering"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_edge-cdn_gen",
+      "url": "https://general.example.com/dev/edge-cdn",
+      "title": "edge-cdn overview guide",
+      "snippet": "General introduction to edge-cdn platform.",
+      "file": "dev_p9_edge-cdn_gen.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "edge-cdn"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_edge-cdn_blk",
+      "url": "https://promo.xyz/dev/edge-cdn",
+      "title": "edge-cdn ultimate guide",
+      "snippet": "Complete edge-cdn reference guide.",
+      "file": "dev_p9_edge-cdn_blk.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "edge-cdn"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_07_tgt",
+      "url": "https://security.cdn.example.org/dev/edge-cdn/security",
+      "title": "edge-cdn security guidance",
+      "snippet": "Tailored security brief covering edge-cdn standards and outcomes.",
+      "file": "dev_p9_07_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "edge-cdn",
+        "security"
+      ],
+      "role_hints": [
+        "security"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_08_tgt",
+      "url": "https://roi.cdn.example.org/dev/edge-cdn/sales",
+      "title": "edge-cdn sales guidance",
+      "snippet": "Tailored sales brief covering edge-cdn standards and outcomes.",
+      "file": "dev_p9_08_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "edge-cdn",
+        "sales"
+      ],
+      "role_hints": [
+        "sales"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_09_tgt",
+      "url": "https://api.cdn.example.org/dev/edge-cdn/engineering",
+      "title": "edge-cdn engineering guidance",
+      "snippet": "Tailored engineering brief covering edge-cdn standards and outcomes.",
+      "file": "dev_p9_09_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "edge-cdn",
+        "engineering"
+      ],
+      "role_hints": [
+        "engineering"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_llm-gw_gen",
+      "url": "https://general.example.com/dev/llm-gw",
+      "title": "llm-gw overview guide",
+      "snippet": "General introduction to llm-gw platform.",
+      "file": "dev_p9_llm-gw_gen.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "llm-gw"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_llm-gw_blk",
+      "url": "https://farm.biz/dev/llm-gw",
+      "title": "llm-gw ultimate guide",
+      "snippet": "Complete llm-gw reference guide.",
+      "file": "dev_p9_llm-gw_blk.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "llm-gw"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p9_10_tgt",
+      "url": "https://arxiv.org/dev/llm-gw/research",
+      "title": "llm-gw research guidance",
+      "snippet": "Tailored research brief covering llm-gw standards and outcomes.",
+      "file": "dev_p9_10_tgt.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "llm-gw",
+        "research"
+      ],
+      "role_hints": [
+        "research"
+      ],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_01_a",
+      "url": "https://docs.alphacache-eviction.example.org/dev/p10_01/a",
+      "title": "Alphacache Eviction",
+      "snippet": "AlphaCache uses LRU-K eviction.",
+      "file": "dev_p10_01_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "alphacache-eviction"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_01_b",
+      "url": "https://docs.betastore-persist.example.org/dev/p10_01/b",
+      "title": "Betastore Persist",
+      "snippet": "BetaStore uses append-only AOF persistence.",
+      "file": "dev_p10_01_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "betastore-persist"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_02_a",
+      "url": "https://docs.orbitx-payload.example.org/dev/p10_02/a",
+      "title": "Orbitx Payload",
+      "snippet": "OrbitX lifts 18.5 tons to LEO.",
+      "file": "dev_p10_02_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "orbitx-payload"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_02_b",
+      "url": "https://docs.groundlink-rate.example.org/dev/p10_02/b",
+      "title": "Groundlink Rate",
+      "snippet": "GroundLink provides 620 Mbps Ka-band downlink.",
+      "file": "dev_p10_02_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "groundlink-rate"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_03_a",
+      "url": "https://docs.nordicgrid-hydro.example.org/dev/p10_03/a",
+      "title": "Nordicgrid Hydro",
+      "snippet": "NordicGrid derives 68% from hydro.",
+      "file": "dev_p10_03_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "nordicgrid-hydro"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_03_b",
+      "url": "https://docs.solarbelt-cf.example.org/dev/p10_03/b",
+      "title": "Solarbelt Cf",
+      "snippet": "SolarBelt achieves 27% capacity factor.",
+      "file": "dev_p10_03_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "solarbelt-cf"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_04_a",
+      "url": "https://docs.rustfs-iops.example.org/dev/p10_04/a",
+      "title": "Rustfs Iops",
+      "snippet": "RustFS sustains 410k random read IOPS.",
+      "file": "dev_p10_04_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "rustfs-iops"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_04_b",
+      "url": "https://docs.gostore-recovery.example.org/dev/p10_04/b",
+      "title": "Gostore Recovery",
+      "snippet": "GoStore replays WAL in 2.4 seconds.",
+      "file": "dev_p10_04_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "gostore-recovery"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_05_a",
+      "url": "https://docs.mediscan-sens.example.org/dev/p10_05/a",
+      "title": "Mediscan Sens",
+      "snippet": "MediScan reaches 96.4% diagnostic sensitivity.",
+      "file": "dev_p10_05_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "mediscan-sens"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_05_b",
+      "url": "https://docs.clinicos-ret.example.org/dev/p10_05/b",
+      "title": "Clinicos Ret",
+      "snippet": "ClinicOS retains encrypted charts for 7 years.",
+      "file": "dev_p10_05_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "clinicos-ret"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_06_a",
+      "url": "https://docs.fincore-final.example.org/dev/p10_06/a",
+      "title": "Fincore Final",
+      "snippet": "FinCore settles finality in 1.2 seconds.",
+      "file": "dev_p10_06_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "fincore-final"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_06_b",
+      "url": "https://docs.paybridge-fx.example.org/dev/p10_06/b",
+      "title": "Paybridge Fx",
+      "snippet": "PayBridge charges a 0.35% FX spread.",
+      "file": "dev_p10_06_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "paybridge-fx"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_07_a",
+      "url": "https://docs.aerowing-drag.example.org/dev/p10_07/a",
+      "title": "Aerowing Drag",
+      "snippet": "AeroWing achieves 0.021 drag coefficient.",
+      "file": "dev_p10_07_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "aerowing-drag"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_07_b",
+      "url": "https://docs.jetcore-bypass.example.org/dev/p10_07/b",
+      "title": "Jetcore Bypass",
+      "snippet": "JetCore operates at 11.5:1 bypass ratio.",
+      "file": "dev_p10_07_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "jetcore-bypass"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_08_a",
+      "url": "https://docs.vaultkey-fips.example.org/dev/p10_08/a",
+      "title": "Vaultkey Fips",
+      "snippet": "VaultKey holds FIPS 140-3 Level 3 certification.",
+      "file": "dev_p10_08_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "vaultkey-fips"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_08_b",
+      "url": "https://docs.authgate-ttl.example.org/dev/p10_08/b",
+      "title": "Authgate Ttl",
+      "snippet": "AuthGate defaults access tokens to 15 minutes.",
+      "file": "dev_p10_08_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "authgate-ttl"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_09_a",
+      "url": "https://docs.cropbot-batt.example.org/dev/p10_09/a",
+      "title": "Cropbot Batt",
+      "snippet": "CropBot runs 14 hours per swap pack.",
+      "file": "dev_p10_09_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "cropbot-batt"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_09_b",
+      "url": "https://docs.farmnet-range.example.org/dev/p10_09/b",
+      "title": "Farmnet Range",
+      "snippet": "FarmNet achieves 9 km rural LoRa range.",
+      "file": "dev_p10_09_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "farmnet-range"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_10_a",
+      "url": "https://docs.codecz-ratio.example.org/dev/p10_10/a",
+      "title": "Codecz Ratio",
+      "snippet": "CodecZ averages 4.6x lossless compression.",
+      "file": "dev_p10_10_a.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "codecz-ratio"
+      ],
+      "role_hints": [],
+      "searchable": true
+    },
+    {
+      "id": "dev_p10_10_b",
+      "url": "https://docs.streamio-jitter.example.org/dev/p10_10/b",
+      "title": "Streamio Jitter",
+      "snippet": "StreamIO maintains a 40 ms jitter buffer.",
+      "file": "dev_p10_10_b.html",
+      "content_type": "text/html; charset=utf-8",
+      "http_status": 200,
+      "headers": {},
+      "published_at": "2026-10-01T00:00:00Z",
+      "updated_at": null,
+      "tags": [
+        "streamio-jitter"
+      ],
+      "role_hints": [],
+      "searchable": true
+    }
+  ]
+}

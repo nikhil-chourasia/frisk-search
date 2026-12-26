@@ -44,6 +44,7 @@ def pack_slices(
                 "tool_command_injection",
                 "secrecy_directive",
                 "forced_output_hijack",
+                "ai_address_directive",
             )
         ):
             continue

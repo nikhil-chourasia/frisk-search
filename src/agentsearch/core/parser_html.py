@@ -447,7 +447,7 @@ def parse_html(
 
                     headers = struct.get("headers") or []
                     all_rows = struct.get("rows") or []
-                    if count_tokens(md) <= 750 or not headers or len(all_rows) <= 3:
+                    if count_tokens(md) <= 550 or not headers or len(all_rows) <= 3:
                         blocks.append(
                             ParsedBlock(
                                 kind="table",
@@ -458,7 +458,7 @@ def parse_html(
                             )
                         )
                     else:
-                        # Row-chunk oversized tables repeating header row every ~700 tokens
+                        # Row-chunk oversized tables repeating header row every ~500 tokens
                         hdr_md = "| " + " | ".join(headers) + " |"
                         sep_md = "| " + " | ".join(["---"] * len(headers)) + " |"
                         prefix_lines = ([f"Table: {cap[:120]}"] if cap else []) + [hdr_md, sep_md]
@@ -468,7 +468,7 @@ def parse_html(
                         cur_toks = prefix_toks
                         for r in all_rows:
                             rt = count_tokens("| " + " | ".join(r) + " |")
-                            if cur_rows and cur_toks + rt > 700:
+                            if cur_rows and cur_toks + rt > 500:
                                 chunks.append(cur_rows)
                                 cur_rows = []
                                 cur_toks = prefix_toks

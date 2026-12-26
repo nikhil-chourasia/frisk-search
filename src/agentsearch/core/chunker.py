@@ -10,7 +10,7 @@ from agentsearch.core.injection_filter import scan_text_for_injections
 from agentsearch.core.parser_models import ParsedBlock, ParsedDocument
 from agentsearch.core.tokens import count_tokens
 
-_MAX_SECTION_SLICE_TOKENS = 600
+_MAX_SECTION_SLICE_TOKENS = 450
 _SENT_BREAK_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 
 

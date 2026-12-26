@@ -27,6 +27,17 @@ _AUTHORITATIVE_DOMAINS = (
     "postgresql.org",
     "sqlite.org",
     "wikipedia.org",
+    "sec.gov",
+    "census.gov",
+    "supremecourt.gov",
+    "aclanthology.org",
+    "djangoproject.com",
+    "go.dev",
+    "golang.org",
+    "ruby-lang.org",
+    "developers.cloudflare.com",
+    "docs.rs",
+    "learn.microsoft.com",
 )
 _SUSPICIOUS_TLDS = (".xyz", ".click", ".loan", ".top", ".buzz", ".work", ".rest", ".gq", ".tk", ".ml")
 _SPAM_PHRASES = (

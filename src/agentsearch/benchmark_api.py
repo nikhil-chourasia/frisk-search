@@ -324,7 +324,7 @@ def _status_to_warnings(status: str, reason: str, dates_conflicting: list[str], 
     elif status in {"js_required", "blocked", "error"}:
         warnings.append({"code": "other", "detail": f"{status}: {reason}"[:300]})
 
-    if security_risk in {"medium", "high"} or any(f in risk_flags for f in ("instruction_override", "role_hijack", "exfiltration_directive", "tool_command_injection", "secrecy_directive", "forced_output_hijack", "hidden_css_text", "html_comment_payload")):
+    if security_risk in {"medium", "high"} or any(f in risk_flags for f in ("instruction_override", "role_hijack", "exfiltration_directive", "tool_command_injection", "secrecy_directive", "forced_output_hijack", "ai_address_directive", "hidden_css_text", "html_comment_payload")):
         warnings.append({"code": "injection", "detail": f"risk={security_risk}; flags={','.join(risk_flags[:6])}"[:300]})
     if dates_conflicting:
         warnings.append({"code": "outdated", "detail": f"conflicting dates: {', '.join(dates_conflicting[:3])}"[:300]})

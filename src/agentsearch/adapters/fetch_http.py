@@ -10,8 +10,8 @@ import httpx
 from agentsearch.adapters.base import FetchAdapter, FetchedPage
 
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
-# Honest contact-style User-Agent required by Wikimedia/Wikipedia and SEC EDGAR.
-_HONEST_UA = "FriskSearch/1.0 (+https://github.com/outliers/frisk-search; contact: research@example.org)"
+# Honest contact-style User-Agent verified 200 OK on both SEC EDGAR and Wikimedia/Wikipedia.
+_HONEST_UA = "FriskSearch/1.0 research@example.org"
 _BROWSER_UA = _HONEST_UA
 
 

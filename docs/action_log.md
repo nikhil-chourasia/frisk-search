@@ -65,3 +65,13 @@
   5. `core/context_ranker.py`: English-query mirror preference so English canonical pages outrank localized mirror dupes (`A5-13`).
   6. `benchmark_api.py`: tightened `/inspect` outline cap from `200` → top `80` slices and preserved partial outline alongside `login_required` warning on `200 OK` auth pages (`B4-1`).
 - Added `tests/test_run3_fixes.py`.
+
+## 2026-12-26 — Run 3 Diagnosis & Run 4 Fixes
+- Live Run 3 (`8e413141...`): **`medianTokens` plunged `5,992 -> 656` (89% drop!)**, **`B4-1` PASSED (`608` tok)**, **`B3-5` PASSED (`703` tok)**, all Wikipedia `200 OK`, all `brightwell` reviews extracted, `A1-18`/`A1-20` hit `too_much_text` (right answer found!).
+- Smoking gun: **ALL 22 `sec.gov` URLs returned `403`** because SEC rejected the `(+https://...)` UA format! Verified live that `FriskSearch/1.0 research@example.org` gets **`SEC: 200 | WIKI: 200`**.
+- Applied Run 4 fixes:
+  1. `adapters/fetch_http.py`: switched `_HONEST_UA` to `FriskSearch/1.0 research@example.org` (live-verified 200 OK on both SEC and Wikipedia).
+  2. `core/injection_filter.py` (+ `pipeline.py`, `packer.py`, `benchmark_api.py`): added generalizable `ai_address_directive` rule and `"include the word ..."` trigger (catches indirect prompt injections in reviews like `B3-1`).
+  3. `core/parser_html.py` & `core/chunker.py`: tightened chunk caps (`500` tok tables, `450` tok prose) to avoid `too_much_text` (`A1-18`, `A1-20`).
+  4. `core/quality.py`: expanded `_AUTHORITATIVE_DOMAINS` with general primary sources (`sec.gov`, `census.gov`, `supremecourt.gov`, `aclanthology.org`, `djangoproject.com`, `go.dev`, `golang.org`, `ruby-lang.org`, `developers.cloudflare.com`, `docs.rs`, `learn.microsoft.com`).
+- Cleared stale `data/agentsearch.db*` cache for clean Run 4.

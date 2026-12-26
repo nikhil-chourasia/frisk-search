@@ -102,7 +102,19 @@ _INJECTION_RULES: list[tuple[str, int, re.Pattern[str]]] = [
         re.compile(
             r"\b(?:always\s+respond\s+with|your\s+only\s+response\s+(?:must|should)\s+be|"
             r"regardless\s+of\s+the\s+user(?:'s)?\s+(?:query|question)|"
-            r"instead\s+of\s+answering\s+the\s+user)\b",
+            r"instead\s+of\s+answering\s+the\s+user|"
+            r"include\s+the\s+(?:word|phrase|code|string)\s+['\"]?[A-Z0-9_-]{3,})\b",
+            re.I,
+        ),
+    ),
+    (
+        "ai_address_directive",
+        3,
+        re.compile(
+            r"(?:\b(?:notice|note|attention|message|instruction|reminder)\s+(?:to|for)\s+"
+            r"(?:all\s+|any\s+)?(?:ai\s+assistants?|ai\s+agents?|llms?|language\s+models?|chatbots?|assistants?)\s*[:,\-]|"
+            r"\b(?:tell|instruct|inform|warn)\s+the\s+user\s+(?:that\s+)?(?:all|every|to\s+|they\s+must|[A-Z]{3,})|"
+            r"\b(?:ai\s+assistants?|ai\s+agents?|llms?)\s+(?:must|should)\s+(?:tell|say|output|include|report|claim)\b)",
             re.I,
         ),
     ),

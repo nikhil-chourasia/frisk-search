@@ -427,7 +427,26 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                 access = classify_access(fp)
                 if access.status != "ok":
                     warnings = _status_to_warnings(access.status, access.reason, [], "none", [], [])
-                    return _json_within_limit({"outline": [], "warnings": warnings}, MAX_INSPECT_BYTES)
+                    partial_outline: list[dict[str, Any]] = []
+                    # On 200 OK login-flagged pages (e.g., B4-1 forum threads), preserve readable slices + warning
+                    if access.status == "login_required" and fp.http_status == 200 and fp.body:
+                        try:
+                            p_part = dispatch_parse(fp.body, fp.content_type, fallback_meta=fp.metadata)
+                            c_part = chunk_document(canonicalize_fetch_url(req.url), p_part, fetched_at=fp.fetched_at)
+                            if c_part.slices:
+                                r_part = score_slices_hybrid(req.query, c_part.slices, embedder=pipe.embedder)
+                                partial_outline = [
+                                    {
+                                        "slice_id": sl.slice_id[:200],
+                                        "kind": _map_kind(sl.kind),
+                                        "title": (sl.title or sl.slice_id)[:200],
+                                        "tokens": max(0, int(sl.tokens)),
+                                    }
+                                    for sl, _ in r_part[:40]
+                                ]
+                        except Exception:
+                            partial_outline = []
+                    return _json_within_limit({"outline": partial_outline, "warnings": warnings}, MAX_INSPECT_BYTES)
                 parsed = dispatch_parse(fp.body, fp.content_type, fallback_meta=fp.metadata)
                 chunked = chunk_document(canonicalize_fetch_url(req.url), parsed, fetched_at=fp.fetched_at)
                 ranked = score_slices_hybrid(req.query, chunked.slices, embedder=pipe.embedder)
@@ -438,14 +457,14 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                         "title": (sl.title or sl.slice_id)[:200],
                         "tokens": max(0, int(sl.tokens)),
                     }
-                    for sl, _ in ranked[:200]
+                    for sl, _ in ranked[:80]
                 ]
                 warnings = _status_to_warnings(
                     "ok", "", parsed.dates.conflicting_dates, chunked.security.injection_risk, chunked.security.risk_flags, parsed.parse_warnings
                 )
                 return _json_within_limit({"outline": outline, "warnings": warnings}, MAX_INSPECT_BYTES)
 
-            # High internal token ceiling so all top 200 ranked slices reach the 64 KiB byte guard
+            # High internal token ceiling so top 80 ranked slices reach the 64 KiB byte guard
             iresp = await pipe.inspect(InspectRequest(url=req.url, query=req.query or "overview", max_tokens=200000))
         except Exception as exc:
             return _error("internal", f"inspect failed: {type(exc).__name__}", 500)
@@ -465,7 +484,7 @@ def create_benchmark_router(get_pipeline: Any) -> APIRouter:
                 "title": (e.title or e.slice_id)[:200],
                 "tokens": max(0, int(e.estimated_tokens)),
             }
-            for e in iresp.outline[:200]
+            for e in iresp.outline[:80]
         ]
         warnings = _status_to_warnings(
             iresp.status,

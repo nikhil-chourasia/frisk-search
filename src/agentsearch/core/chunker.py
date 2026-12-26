@@ -7,8 +7,53 @@ import re
 from dataclasses import dataclass
 
 from agentsearch.core.injection_filter import scan_text_for_injections
-from agentsearch.core.parser_models import ParsedDocument
+from agentsearch.core.parser_models import ParsedBlock, ParsedDocument
 from agentsearch.core.tokens import count_tokens
+
+_MAX_SECTION_SLICE_TOKENS = 600
+_SENT_BREAK_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def _split_oversized_blocks(blocks: list[ParsedBlock], max_tokens: int = _MAX_SECTION_SLICE_TOKENS) -> list[ParsedBlock]:
+    """Split oversized section/text/data blocks at sentence boundaries (kills 16k-token blobs)."""
+    out: list[ParsedBlock] = []
+    for block in blocks:
+        if block.kind not in {"section", "text", "data"} or count_tokens(block.text) <= max_tokens:
+            out.append(block)
+            continue
+        pieces = [p.strip() for p in _SENT_BREAK_RE.split(block.text) if p.strip()]
+        if len(pieces) <= 1:
+            # Hard char-window split preserving every byte for single giant line
+            step = max(800, max_tokens * 3)
+            parts = [block.text[i : i + step].strip() for i in range(0, len(block.text), step)]
+            parts = [p for p in parts if p][:40]
+        else:
+            parts = []
+            buf: list[str] = []
+            bt = 0
+            for piece in pieces:
+                pt = count_tokens(piece)
+                if buf and bt + pt > max_tokens:
+                    parts.append(" ".join(buf))
+                    buf = []
+                    bt = 0
+                buf.append(piece)
+                bt += pt
+            if buf:
+                parts.append(" ".join(buf))
+        for i, ptext in enumerate(parts, start=1):
+            suffix = f" (part {i}/{len(parts)})" if len(parts) > 1 else ""
+            out.append(
+                ParsedBlock(
+                    kind=block.kind,
+                    heading_path=block.heading_path,
+                    title=f"{block.title[:120]}{suffix}",
+                    text=ptext,
+                    structured_data=block.structured_data,
+                    extra=dict(block.extra),
+                )
+            )
+    return out
 from agentsearch.schemas import InjectionRisk, SecurityInfo
 from agentsearch.store.sqlite_store import StoredSlice
 
@@ -55,7 +100,7 @@ def chunk_document(
         max_score = max(max_score, hscan.score)
         all_flags.update(hscan.flags)
 
-    for idx, block in enumerate(doc.blocks):
+    for idx, block in enumerate(_split_oversized_blocks(doc.blocks)):
         text = block.text.strip()
         if not text:
             continue

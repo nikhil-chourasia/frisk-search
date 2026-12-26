@@ -10,10 +10,13 @@ import httpx
 from agentsearch.adapters.base import FetchAdapter, FetchedPage
 
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
-_BROWSER_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-)
+# Honest contact-style User-Agent required by Wikimedia/Wikipedia and SEC EDGAR.
+_HONEST_UA = "FriskSearch/1.0 (+https://github.com/outliers/frisk-search; contact: research@example.org)"
+_BROWSER_UA = _HONEST_UA
+
+
+def select_user_agent(url: str) -> str:
+    return _HONEST_UA
 
 
 def canonicalize_fetch_url(url: str) -> str:
@@ -69,9 +72,7 @@ class HttpFetchAdapter(FetchAdapter):
                 error=f"Disallowed URL scheme: {parsed.scheme or 'none'}",
             )
 
-        host = (parsed.hostname or "").lower()
-        # SEC EDGAR requires a contact-style UA; general sites block unknown bot UAs.
-        ua = "AgentSearchResearch/1.0 (contact: research@example.org)" if host.endswith("sec.gov") else _BROWSER_UA
+        ua = select_user_agent(url)
         headers = {
             "User-Agent": ua,
             "Accept": "text/html,application/xhtml+xml,application/pdf,application/json,text/plain;q=0.9,*/*;q=0.8",

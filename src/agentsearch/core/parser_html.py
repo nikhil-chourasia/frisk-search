@@ -314,11 +314,18 @@ def _extract_quality_hints(raw_soup: BeautifulSoup, soup: BeautifulSoup, raw_htm
 
 
 def _select_main_root(soup: BeautifulSoup) -> Tag:
+    body = soup.body or soup
+    body_len = len(body.get_text(" ", strip=True))
     for selector in ("article", "main", '[role="main"]'):
         found = soup.select_one(selector)
-        if found and len(found.get_text(" ", strip=True)) >= 40:
+        if not found:
+            continue
+        found_len = len(found.get_text(" ", strip=True))
+        # Only narrow to <article>/<main> if it captures >= 60% of body text;
+        # avoids dropping sibling reviews/replies on product & forum pages (e.g. B3-1).
+        if found_len >= 40 and (body_len == 0 or found_len / body_len >= 0.60):
             return found
-    return soup.body or soup
+    return body
 
 
 def _is_boilerplate(tag: Tag) -> bool:
@@ -437,15 +444,52 @@ def parse_html(
                         tbl_title = f"{prev_label} — {cap}"[:140] if cap and cap not in prev_label else prev_label[:140]
                     else:
                         tbl_title = (cap or f"{current_title()} (Table)")[:140]
-                    blocks.append(
-                        ParsedBlock(
-                            kind="table",
-                            heading_path=current_path(),
-                            title=tbl_title,
-                            text=md,
-                            structured_data=struct,
+
+                    headers = struct.get("headers") or []
+                    all_rows = struct.get("rows") or []
+                    if count_tokens(md) <= 750 or not headers or len(all_rows) <= 3:
+                        blocks.append(
+                            ParsedBlock(
+                                kind="table",
+                                heading_path=current_path(),
+                                title=tbl_title,
+                                text=md,
+                                structured_data=struct,
+                            )
                         )
-                    )
+                    else:
+                        # Row-chunk oversized tables repeating header row every ~700 tokens
+                        hdr_md = "| " + " | ".join(headers) + " |"
+                        sep_md = "| " + " | ".join(["---"] * len(headers)) + " |"
+                        prefix_lines = ([f"Table: {cap[:120]}"] if cap else []) + [hdr_md, sep_md]
+                        prefix_toks = count_tokens("\n".join(prefix_lines))
+                        chunks: list[list[list[str]]] = []
+                        cur_rows: list[list[str]] = []
+                        cur_toks = prefix_toks
+                        for r in all_rows:
+                            rt = count_tokens("| " + " | ".join(r) + " |")
+                            if cur_rows and cur_toks + rt > 700:
+                                chunks.append(cur_rows)
+                                cur_rows = []
+                                cur_toks = prefix_toks
+                            cur_rows.append(r)
+                            cur_toks += rt
+                        if cur_rows:
+                            chunks.append(cur_rows)
+                        total_parts = len(chunks)
+                        for p_idx, part_rows in enumerate(chunks, start=1):
+                            body_lines = list(prefix_lines)
+                            body_lines.extend("| " + " | ".join(r) + " |" for r in part_rows)
+                            part_title = f"{tbl_title[:125]} (part {p_idx}/{total_parts})" if total_parts > 1 else tbl_title
+                            blocks.append(
+                                ParsedBlock(
+                                    kind="table",
+                                    heading_path=current_path(),
+                                    title=part_title,
+                                    text="\n".join(body_lines),
+                                    structured_data={"headers": headers, "rows": part_rows, "caption": cap},
+                                )
+                            )
                 continue
 
             if name == "figure":

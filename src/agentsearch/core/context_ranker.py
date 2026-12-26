@@ -51,6 +51,17 @@ _ROLE_STOP = frozenset(
 )
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
+_NON_EN_PATH_RE = re.compile(
+    r"/(?:uk|ru|fr|es|de|pt|pt-br|ja|ko|zh|zh_cn|zh-cn|zh_tw|zh-tw|it|pl|nl|ar|hi|vi|tr|bg|id|sv|cs|ro)(?:/|$)",
+    re.I,
+)
+
+
+def _is_mostly_ascii(text: str) -> bool:
+    if not text:
+        return True
+    ascii_chars = sum(1 for ch in text if ord(ch) < 128)
+    return (ascii_chars / len(text)) >= 0.85
 
 
 def _domain_matches(url: str, patterns: list[str]) -> bool:
@@ -148,6 +159,7 @@ def rank_candidates(
     blocked = context.blocked_sources if context else []
     date_from = context.date_range.start if (context and context.date_range) else None
     date_to = context.date_range.end if (context and context.date_range) else None
+    query_is_ascii = _is_mostly_ascii(query)
 
     scored_items: list[tuple[float, SearchCandidate, list[str], float, float, float, str, list[str]]] = []
 
@@ -211,6 +223,16 @@ def rank_candidates(
 
         if is_trusted:
             final_score += 0.25
+
+        # Prefer English/matching-script pages for English queries (avoids localized mirror dupes like A5-13)
+        if query_is_ascii:
+            path = cand.url.lower()
+            if _NON_EN_PATH_RE.search(path):
+                final_score *= 0.65
+            elif not _is_mostly_ascii(f"{cand.title} {cand.snippet}"):
+                final_score *= 0.72
+            elif "/en/" in path or path.startswith("https://en."):
+                final_score += 0.08
 
         reasons: list[str] = []
         if is_trusted:

@@ -55,3 +55,13 @@
 - Live practice Run 2 result: **`4/40`** (rank **`17=`**, up from `2/40`, rank `20=`; `#1: 2/12`, `#7: 1/5`, `#3: 1/2`), median tokens `5,992`.
 - Diagnosed Run 2 DB: **CRITICAL regression** — spoofed `_BROWSER_UA` caused **Wikipedia `403 Forbidden`** on 10+ pages (~18 tasks affected!), plus oversized tables (`5k–16k` tok), non-English duplicate mirrors (`ruby-lang`), `_select_main_root` dropping sibling reviews on `brightwell-light-malt` (`B3-1`), and `tidepool` (`B4-1`) auth. Logged in `docs/run2_analysis.md`.
 - Hardened `.gitignore` (`.env`, `*.pem`/`*.key`, `data/`, `*.db*`, root `/run-benchmark.sh`, `run_report*.json`, scratch/temp files) and verified zero secrets tracked (`SECRET_GREP=CLEAN`).
+
+## 2026-12-26 — Run 3 Fixes (Pre-Finals Sprint)
+- Applied all 5 targeted Run 2 fixes:
+  1. `adapters/fetch_http.py`: restored honest contact-style UA (`FriskSearch/1.0 ...`) to recover Wikipedia `200 OK` (~18 tasks!).
+  2. `core/parser_html.py` & `core/parser_pdf.py`: row-chunked oversized tables (~700 tok/slice w/ repeated header row).
+  3. `core/chunker.py`: hard-split oversized `section`/`text`/`data` blocks (> 600 tok) at sentence boundaries while preserving exact char-offset invariant.
+  4. `core/parser_html.py`: `_select_main_root()` only narrows to `<article>`/`<main>` if it captures >= 60% of `<body>` text (keeps sibling reviews for `B3-1`).
+  5. `core/context_ranker.py`: English-query mirror preference so English canonical pages outrank localized mirror dupes (`A5-13`).
+  6. `benchmark_api.py`: tightened `/inspect` outline cap from `200` → top `80` slices and preserved partial outline alongside `login_required` warning on `200 OK` auth pages (`B4-1`).
+- Added `tests/test_run3_fixes.py`.

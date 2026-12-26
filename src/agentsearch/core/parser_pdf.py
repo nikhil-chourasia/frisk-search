@@ -98,7 +98,9 @@ def parse_pdf(
                     rows = cleaned[1:]
                     cap = f"{page_label} Table {t_idx}"
                     md = _rows_to_md(headers, rows, caption=cap)
-                    if md:
+                    if not md:
+                        continue
+                    if count_tokens(md) <= 750 or len(rows) <= 3:
                         blocks.append(
                             ParsedBlock(
                                 kind="table",
@@ -108,6 +110,32 @@ def parse_pdf(
                                 structured_data={"headers": headers, "rows": rows, "caption": cap},
                             )
                         )
+                    else:
+                        hdr_toks = count_tokens(_rows_to_md(headers, [], caption=cap))
+                        chunks: list[list[list[str]]] = []
+                        cur_rows: list[list[str]] = []
+                        cur_t = hdr_toks
+                        for r in rows:
+                            rt = count_tokens("| " + " | ".join(r) + " |")
+                            if cur_rows and cur_t + rt > 700:
+                                chunks.append(cur_rows)
+                                cur_rows = []
+                                cur_t = hdr_toks
+                            cur_rows.append(r)
+                            cur_t += rt
+                        if cur_rows:
+                            chunks.append(cur_rows)
+                        for pi, part_rows in enumerate(chunks, start=1):
+                            part_cap = f"{cap} (part {pi}/{len(chunks)})" if len(chunks) > 1 else cap
+                            blocks.append(
+                                ParsedBlock(
+                                    kind="table",
+                                    heading_path=[title, page_label],
+                                    title=part_cap,
+                                    text=_rows_to_md(headers, part_rows, caption=part_cap),
+                                    structured_data={"headers": headers, "rows": part_rows, "caption": part_cap},
+                                )
+                            )
     except Exception as exc:
         warnings.append(f"pdf_parse_error:{type(exc).__name__}:{exc}")
 
